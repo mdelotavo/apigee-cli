@@ -7,7 +7,7 @@ from apigee import utils_init
 APP = "apigeecli"
 CMD = "apigee"
 
-__version__ = "0.56.2"
+__version__ = "0.56.3"
 
 # description = "(DEPRECATED) User-friendly wrapper for the Apigee Edge admin APIs."
 description = "User-friendly wrapper for the Apigee Edge admin APIs."
