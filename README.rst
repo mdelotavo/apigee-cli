@@ -391,7 +391,11 @@ the remaining packages manually.
 Creating plugins
 ^^^^^^^^^^^^^^^^
 
-This section shows how to start prototyping plugins on your local machine.
+Plugins register directly under ``apigee``. Choose a name that does not
+conflict with a built-in command. Underscores in the directory name become
+hyphens in the command name.
+
+The default template demonstrates Click arguments, options and file handling.
 
 Create a new local plugin::
 
@@ -411,6 +415,17 @@ Run the example command::
       --enabled \
       --tag alpha \
       --tag beta
+
+For a minimal greeting or a JSON API client, select a template::
+
+   apigee plugins new welcome --template minimal
+   apigee welcome greet Ada
+
+   apigee plugins new repo_info --template api
+   apigee repo-info fetch https://api.github.com/repos/python/cpython
+
+To use a plugin on another system, copy its entire directory into
+``~/.apigee/plugins/`` on that system and install its dependencies.
 
 Edit the generated source code::
 

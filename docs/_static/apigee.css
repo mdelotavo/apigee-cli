@@ -1,0 +1,31 @@
+.wy-nav-content {
+    max-width: 960px;
+}
+
+.wy-nav-side, .wy-menu-vertical {
+    background: #182d3a;
+}
+
+.wy-menu-vertical p.caption {
+    color: #75dace;
+}
+
+.rst-content h1, .rst-content h2, .rst-content h3 {
+    color: #12364a;
+    font-family: inherit;
+}
+
+.rst-content h2 {
+    border-bottom: 1px solid #dce6ea;
+    padding-bottom: .35em;
+    margin-top: 1.4em;
+}
+
+.rst-content a.reference, .rst-content code.literal {
+    color: #006961;
+}
+
+.rst-content div[class^="highlight"] {
+    border-radius: 5px;
+    border-left: 3px solid #148579;
+}

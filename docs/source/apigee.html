@@ -4,20 +4,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>apigee package &mdash; apigee-cli 0.x.x documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=371f806f" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=30f05f40" />
+  <title>apigee package &mdash; Apigee CLI 0.58.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/apigee.css?v=195583f1" />
 
   
   <!--[if lt IE 9]>
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/jquery.js?v=5be48651"></script>
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
         <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=369d1ff3"></script>
-        <script src="../_static/doctools.js?v=b682be12"></script>
-        <script src="../_static/sphinx_highlight.js?v=4825356b"></script>
+        <script src="../_static/documentation_options.js?v=f1368b61"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -29,7 +30,7 @@
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+        <div class="wy-side-nav-search"  style="background: #12364a" >
 
           
           
@@ -44,161 +45,48 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Help and troubleshooting</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<p class="caption" role="heading"><span class="caption-text">Python reference</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">apigee</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">Modules</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">apigee package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#subpackages">Subpackages</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="apigee.apiproducts.html">apigee.apiproducts package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.apis.html">apigee.apis package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.apps.html">apigee.apps package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.backups.html">apigee.backups package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.caches.html">apigee.caches package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.configure.html">apigee.configure package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.deployments.html">apigee.deployments package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.developers.html">apigee.developers package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.keystores.html">apigee.keystores package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.keyvaluemaps.html">apigee.keyvaluemaps package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.maskconfigs.html">apigee.maskconfigs package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.permissions.html">apigee.permissions package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.plugins.html">apigee.plugins package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.references.html">apigee.references package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.sharedflows.html">apigee.sharedflows package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.targetservers.html">apigee.targetservers package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.userroles.html">apigee.userroles package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="apigee.virtualhosts.html">apigee.virtualhosts package</a></li>
-</ul>
-</li>
+<li class="toctree-l3"><a class="reference internal" href="#subpackages">Subpackages</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#submodules">Submodules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.auth">apigee.auth module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.attach_is_token_option"><code class="docutils literal notranslate"><span class="pre">attach_is_token_option()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.attach_mfa_secret_option"><code class="docutils literal notranslate"><span class="pre">attach_mfa_secret_option()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.attach_org_option"><code class="docutils literal notranslate"><span class="pre">attach_org_option()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.attach_password_option"><code class="docutils literal notranslate"><span class="pre">attach_password_option()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.attach_username_option"><code class="docutils literal notranslate"><span class="pre">attach_username_option()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.attach_zonename_option"><code class="docutils literal notranslate"><span class="pre">attach_zonename_option()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.common_auth_options"><code class="docutils literal notranslate"><span class="pre">common_auth_options()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.generate_authentication"><code class="docutils literal notranslate"><span class="pre">generate_authentication()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.generate_authentication_error_message"><code class="docutils literal notranslate"><span class="pre">generate_authentication_error_message()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.get_access_token"><code class="docutils literal notranslate"><span class="pre">get_access_token()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.get_access_token_for_mfa"><code class="docutils literal notranslate"><span class="pre">get_access_token_for_mfa()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.get_access_token_for_sso"><code class="docutils literal notranslate"><span class="pre">get_access_token_for_sso()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.get_access_token_for_token"><code class="docutils literal notranslate"><span class="pre">get_access_token_for_token()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.get_config_value"><code class="docutils literal notranslate"><span class="pre">get_config_value()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.get_sso_temporary_authentication_code"><code class="docutils literal notranslate"><span class="pre">get_sso_temporary_authentication_code()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.retrieve_access_token"><code class="docutils literal notranslate"><span class="pre">retrieve_access_token()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.set_authentication_headers"><code class="docutils literal notranslate"><span class="pre">set_authentication_headers()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.validate_access_token"><code class="docutils literal notranslate"><span class="pre">validate_access_token()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.validate_jwt_token"><code class="docutils literal notranslate"><span class="pre">validate_jwt_token()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.auth.validate_refresh_token"><code class="docutils literal notranslate"><span class="pre">validate_refresh_token()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.cls">apigee.cls module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.cls.AliasedGroup"><code class="docutils literal notranslate"><span class="pre">AliasedGroup</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.console">apigee.console module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.console.EchoOptions"><code class="docutils literal notranslate"><span class="pre">EchoOptions</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.console.echo"><code class="docutils literal notranslate"><span class="pre">echo()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.encryption_utils">apigee.encryption_utils module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.encryption_utils.decrypt_with_gpg"><code class="docutils literal notranslate"><span class="pre">decrypt_with_gpg()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.encryption_utils.encrypt_with_gpg"><code class="docutils literal notranslate"><span class="pre">encrypt_with_gpg()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.encryption_utils.has_encrypted_header"><code class="docutils literal notranslate"><span class="pre">has_encrypted_header()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.exceptions">apigee.exceptions module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.exceptions.InvalidApisError"><code class="docutils literal notranslate"><span class="pre">InvalidApisError</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.exceptions.configure_root_logger"><code class="docutils literal notranslate"><span class="pre">configure_root_logger()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.exceptions.log_and_echo_http_error"><code class="docutils literal notranslate"><span class="pre">log_and_echo_http_error()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.exceptions.wrap_with_exception_handling"><code class="docutils literal notranslate"><span class="pre">wrap_with_exception_handling()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.prefix">apigee.prefix module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.prefix.common_prefix_options"><code class="docutils literal notranslate"><span class="pre">common_prefix_options()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.request">apigee.request module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.request.delete"><code class="docutils literal notranslate"><span class="pre">delete()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.request.get"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.request.head"><code class="docutils literal notranslate"><span class="pre">head()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.request.options"><code class="docutils literal notranslate"><span class="pre">options()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.request.patch"><code class="docutils literal notranslate"><span class="pre">patch()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.request.post"><code class="docutils literal notranslate"><span class="pre">post()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.request.put"><code class="docutils literal notranslate"><span class="pre">put()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.request.request"><code class="docutils literal notranslate"><span class="pre">request()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.silent">apigee.silent module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.silent.common_silent_options"><code class="docutils literal notranslate"><span class="pre">common_silent_options()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.types">apigee.types module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.types.Authentication"><code class="docutils literal notranslate"><span class="pre">Authentication</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.types.DeploymentOptions"><code class="docutils literal notranslate"><span class="pre">DeploymentOptions</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.types.Snapshot"><code class="docutils literal notranslate"><span class="pre">Snapshot</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.types.Struct"><code class="docutils literal notranslate"><span class="pre">Struct</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.types.empty_snapshot"><code class="docutils literal notranslate"><span class="pre">empty_snapshot()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.utils">apigee.utils module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.RollingLogHandler"><code class="docutils literal notranslate"><span class="pre">RollingLogHandler</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.apply"><code class="docutils literal notranslate"><span class="pre">apply()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.as_set"><code class="docutils literal notranslate"><span class="pre">as_set()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.check_all_exist"><code class="docutils literal notranslate"><span class="pre">check_all_exist()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.check_exists"><code class="docutils literal notranslate"><span class="pre">check_exists()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.drop_last"><code class="docutils literal notranslate"><span class="pre">drop_last()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.extract_zip"><code class="docutils literal notranslate"><span class="pre">extract_zip()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.filter_empty"><code class="docutils literal notranslate"><span class="pre">filter_empty()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.for_each_file"><code class="docutils literal notranslate"><span class="pre">for_each_file()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.is_dir"><code class="docutils literal notranslate"><span class="pre">is_dir()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.is_file"><code class="docutils literal notranslate"><span class="pre">is_file()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.load_plugins"><code class="docutils literal notranslate"><span class="pre">load_plugins()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.merge_values"><code class="docutils literal notranslate"><span class="pre">merge_values()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.mkdir"><code class="docutils literal notranslate"><span class="pre">mkdir()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.progress_opts"><code class="docutils literal notranslate"><span class="pre">progress_opts()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.read_file"><code class="docutils literal notranslate"><span class="pre">read_file()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.remove_if_large"><code class="docutils literal notranslate"><span class="pre">remove_if_large()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.resolve_dir"><code class="docutils literal notranslate"><span class="pre">resolve_dir()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.touch"><code class="docutils literal notranslate"><span class="pre">touch()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.write_file"><code class="docutils literal notranslate"><span class="pre">write_file()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils.write_zip"><code class="docutils literal notranslate"><span class="pre">write_zip()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.utils_init">apigee.utils_init module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils_init.is_truthy"><code class="docutils literal notranslate"><span class="pre">is_truthy()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.utils_init.join_path"><code class="docutils literal notranslate"><span class="pre">join_path()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-apigee.verbose">apigee.verbose module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#apigee.verbose.common_verbose_options"><code class="docutils literal notranslate"><span class="pre">common_verbose_options()</span></code></a></li>
-</ul>
-</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.auth">apigee.auth module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.cls">apigee.cls module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.console">apigee.console module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.encryption_utils">apigee.encryption_utils module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.exceptions">apigee.exceptions module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.prefix">apigee.prefix module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.request">apigee.request module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.silent">apigee.silent module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.types">apigee.types module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.utils">apigee.utils module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.utils_init">apigee.utils_init module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-apigee.verbose">apigee.verbose module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#module-apigee">Module contents</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../genindex.html">General index</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../license.html">Apache License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../license.html#contact">Contact</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../disclaimer.html">Disclaimer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../help.html">Need Help</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #12364a" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="../index.html">apigee-cli</a>
       </nav>
@@ -696,6 +584,10 @@
 <li class="toctree-l3"><a class="reference internal" href="apigee.plugins.html#apigee.plugins.commands.source_key_from_url"><code class="docutils literal notranslate"><span class="pre">source_key_from_url()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="apigee.plugins.html#apigee.plugins.commands.update_repos"><code class="docutils literal notranslate"><span class="pre">update_repos()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="apigee.plugins.html#apigee.plugins.commands.write_config"><code class="docutils literal notranslate"><span class="pre">write_config()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="apigee.plugins.html#module-apigee.plugins.templates">apigee.plugins.templates module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="apigee.plugins.html#apigee.plugins.templates.create_plugin"><code class="docutils literal notranslate"><span class="pre">create_plugin()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="apigee.plugins.html#module-apigee.plugins">Module contents</a></li>
@@ -1380,7 +1272,7 @@ raises a NotImplementedError.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2020, Matthew Delotavo.</p>
+    <p>&#169; Copyright 2020-2026, Matthew Delotavo.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

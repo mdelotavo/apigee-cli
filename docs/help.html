@@ -4,31 +4,33 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Need Help &mdash; apigee-cli 0.x.x documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=371f806f" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=30f05f40" />
+  <title>Help and troubleshooting &mdash; Apigee CLI 0.58.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/apigee.css?v=195583f1" />
 
   
   <!--[if lt IE 9]>
     <script src="_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="_static/jquery.js?v=5be48651"></script>
+        <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=369d1ff3"></script>
-        <script src="_static/doctools.js?v=b682be12"></script>
-        <script src="_static/sphinx_highlight.js?v=4825356b"></script>
+        <script src="_static/documentation_options.js?v=f1368b61"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="Disclaimer" href="disclaimer.html" /> 
+    <link rel="next" title="apigee" href="source/modules.html" />
+    <link rel="prev" title="Quickstart" href="quickstart.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+        <div class="wy-side-nav-search"  style="background: #12364a" >
 
           
           
@@ -43,28 +45,28 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
-<ul>
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Help and troubleshooting</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<p class="caption" role="heading"><span class="caption-text">Python reference</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="source/modules.html">apigee</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source/modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="genindex.html">General index</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Guide</span></p>
-<ul class="current">
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="license.html">Apache License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="license.html#contact">Contact</a></li>
 <li class="toctree-l1"><a class="reference internal" href="disclaimer.html">Disclaimer</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Need Help</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #12364a" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">apigee-cli</a>
       </nav>
@@ -74,7 +76,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Need Help</li>
+      <li class="breadcrumb-item active">Help and troubleshooting</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/help.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -84,22 +86,34 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="need-help">
-<h1>Need Help<a class="headerlink" href="#need-help" title="Link to this heading"></a></h1>
-<p>If you run into any trouble or have any requests or feedback please email Matthew Delotavo &lt;<a class="reference external" href="mailto:matthew&#37;&#52;&#48;darumatic&#46;com">matthew<span>&#64;</span>darumatic<span>&#46;</span>com</a>&gt;</p>
+  <section id="help-and-troubleshooting">
+<h1>Help and troubleshooting<a class="headerlink" href="#help-and-troubleshooting" title="Link to this heading"></a></h1>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--help</span></code> at any level to see available commands, required arguments
+and options.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apigee<span class="w"> </span>--help
+apigee<span class="w"> </span>apis<span class="w"> </span>--help
+apigee<span class="w"> </span>apis<span class="w"> </span>deploy<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>If a request fails, add <code class="docutils literal notranslate"><span class="pre">-v</span></code> to a supported command, for example
+<code class="docutils literal notranslate"><span class="pre">apigee</span> <span class="pre">apis</span> <span class="pre">list</span> <span class="pre">-v</span></code>. Check <code class="docutils literal notranslate"><span class="pre">~/.apigee/exceptions.log</span></code> for errors.
+Remove credentials, tokens and sensitive request data before sharing output.</p>
+<p>For a reproducible problem, include the output of <code class="docutils literal notranslate"><span class="pre">apigee</span> <span class="pre">--version</span></code>
+and the command you ran in a <a class="reference external" href="https://github.com/mdelotavo/apigee-cli/issues">GitHub issue</a>.</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="disclaimer.html" class="btn btn-neutral float-left" title="Disclaimer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="Quickstart" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="source/modules.html" class="btn btn-neutral float-right" title="apigee" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2020, Matthew Delotavo.</p>
+    <p>&#169; Copyright 2020-2026, Matthew Delotavo.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

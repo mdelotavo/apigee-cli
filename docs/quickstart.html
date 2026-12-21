@@ -4,24 +4,25 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quickstart &mdash; apigee-cli 0.x.x documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=371f806f" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=30f05f40" />
+  <title>Quickstart &mdash; Apigee CLI 0.58.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/apigee.css?v=195583f1" />
 
   
   <!--[if lt IE 9]>
     <script src="_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="_static/jquery.js?v=5be48651"></script>
+        <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=369d1ff3"></script>
-        <script src="_static/doctools.js?v=b682be12"></script>
-        <script src="_static/sphinx_highlight.js?v=4825356b"></script>
+        <script src="_static/documentation_options.js?v=f1368b61"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="apigee" href="source/modules.html" />
+    <link rel="next" title="Help and troubleshooting" href="help.html" />
     <link rel="prev" title="Installation" href="installation.html" /> 
 </head>
 
@@ -29,7 +30,7 @@
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+        <div class="wy-side-nav-search"  style="background: #12364a" >
 
           
           
@@ -44,38 +45,38 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Quickstart</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#getting-started">Getting Started</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#using-saml-authentication">Using SAML authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#connect-to-apigee-edge">Connect to Apigee Edge</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#profiles-and-automation">Profiles and automation</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#using-saml-with-automated-tasks">Using SAML with automated tasks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#deploy-api-proxy-bundles">Deploy API Proxy bundles</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#cleaning-up-undeployed-revisions">Cleaning up undeployed revisions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#push-commands">Push commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deploy-a-proxy-or-shared-flow">Deploy a proxy or shared flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clean-up-undeployed-revisions">Clean up undeployed revisions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sync-environment-resources">Sync environment resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#create-a-plugin">Create a plugin</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="help.html">Help and troubleshooting</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<p class="caption" role="heading"><span class="caption-text">Python reference</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="source/modules.html">apigee</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source/modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="genindex.html">General index</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="license.html">Apache License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="license.html#contact">Contact</a></li>
 <li class="toctree-l1"><a class="reference internal" href="disclaimer.html">Disclaimer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="help.html">Need Help</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #12364a" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">apigee-cli</a>
       </nav>
@@ -97,140 +98,102 @@
              
   <section id="quickstart">
 <h1>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h1>
-<section id="getting-started">
-<span id="id1"></span><h2>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h2>
-<p>Before using apigee-cli, you need to tell it about your Apigee Edge credentials. You
-can do this in three ways:</p>
-<ul class="simple">
-<li><p>Environment variables</p></li>
-<li><p>Config file</p></li>
-<li><p>Command-line arguments</p></li>
-</ul>
-<p>The quickest way to get started is to run the <code class="docutils literal notranslate"><span class="pre">apigee</span> <span class="pre">configure</span></code> command:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ apigee configure
-Apigee username (email) []: MY_EMAIL
-Apigee password []: MY_PASS
-Apigee MFA key (optional) []: MY_KEY
-Identity zone name (to support SAML authentication) []:
-Use OAuth, no MFA (optional)? [y/N]: n
-Default Apigee organization (recommended) []: MY_ORG
-Default team/resource prefix (optional) []:
+<section id="connect-to-apigee-edge">
+<span id="using-saml-authentication"></span><span id="getting-started"></span><h2>Connect to Apigee Edge<a class="headerlink" href="#connect-to-apigee-edge" title="Link to this heading"></a></h2>
+<p>For single sign-on (SSO), run <code class="docutils literal notranslate"><span class="pre">apigee</span> <span class="pre">configure</span></code> and enter your email,
+identity zone and organization. Use <code class="docutils literal notranslate"><span class="pre">none</span></code> for the password, leave the
+MFA key blank and answer <strong>no</strong> to the OAuth prompt. Leave the prefix
+blank to see all resources.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apigee<span class="w"> </span>configure
+apigee<span class="w"> </span>apis<span class="w"> </span>list
 </pre></div>
 </div>
-<p>You may not need to input anything for some of these prompts. In these cases, simply press <code class="docutils literal notranslate"><span class="pre">enter</span></code> to skip.</p>
-<p>You can also do the same thing using command-line arguments:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ apigee configure -P default -u MY_EMAIL -p MY_PASS -o MY_ORG -mfa &#39;&#39; -z &#39;&#39; --no-token --prefix &#39;&#39;
+<p>When prompted, sign in through your browser and paste the temporary
+authentication code into the terminal. If the browser does not open,
+follow the URL printed by the CLI.</p>
+<section id="profiles-and-automation">
+<span id="using-saml-with-automated-tasks"></span><h3>Profiles and automation<a class="headerlink" href="#profiles-and-automation" title="Link to this heading"></a></h3>
+<p>The CLI saves settings in <code class="docutils literal notranslate"><span class="pre">~/.apigee/credentials</span></code>. It uses the
+<code class="docutils literal notranslate"><span class="pre">default</span></code> profile unless you select another one with <code class="docutils literal notranslate"><span class="pre">-P</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apigee<span class="w"> </span>configure<span class="w"> </span>-P<span class="w"> </span>staging
+apigee<span class="w"> </span>apis<span class="w"> </span>list<span class="w"> </span>-P<span class="w"> </span>staging
 </pre></div>
 </div>
-<p>You may need to specify empty strings as above. Also note the <code class="docutils literal notranslate"><span class="pre">--prefix</span></code> option. This option
-will filter the output of some commands, such as the <code class="docutils literal notranslate"><span class="pre">list</span></code> type commands, by the prefix which may be useful to some people,
-but if you want to avoid confusion just keep this value empty. You can also explicitly specify the <code class="docutils literal notranslate"><span class="pre">--prefix</span></code>
-for those commands if you need it on the fly.</p>
-<p>To use environment variables, do the following:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ export APIGEE_USERNAME=MY_EMAIL
-$ export APIGEE_PASSWORD=MY_PASS
-$ export APIGEE_MFA_SECRET=MY_KEY
-$ export APIGEE_ZONENAME=MY_ZONENAME
-$ export APIGEE_IS_TOKEN=BOOL
-$ export APIGEE_ORG=MY_ORG
-$ export APIGEE_CLI_PREFIX=MY_PREFIX
+<p>For an existing SSO account, you can also supply settings through the
+environment. Saved profile values take precedence over these variables.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">APIGEE_USERNAME</span><span class="o">=</span><span class="s2">&quot;you`example.com&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">APIGEE_PASSWORD</span><span class="o">=</span><span class="s2">&quot;none&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">APIGEE_ZONENAME</span><span class="o">=</span><span class="s2">&quot;your-zone&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">APIGEE_ORG</span><span class="o">=</span><span class="s2">&quot;your-org&quot;</span>
 </pre></div>
 </div>
-<p>To use the configuration file, create an INI formatted file like this:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">default</span><span class="p">]</span>
-<span class="n">username</span> <span class="o">=</span> <span class="n">MY_EMAIL</span>
-<span class="n">org</span> <span class="o">=</span> <span class="n">MY_ORG</span>
-<span class="n">mfa_secret</span> <span class="o">=</span> <span class="n">MY_KEY</span>
-<span class="n">prefix</span> <span class="o">=</span> <span class="n">MY_PREFIX</span>
-<span class="n">password</span> <span class="o">=</span> <span class="n">MY_PASS</span>
-
-<span class="p">[</span><span class="n">produser</span><span class="p">]</span>
-<span class="n">org</span> <span class="o">=</span> <span class="n">MY_ORG</span>
-<span class="n">username</span> <span class="o">=</span> <span class="n">MY_EMAIL</span>
-<span class="n">password</span> <span class="o">=</span> <span class="n">MY_PASS</span>
-<span class="n">mfa_secret</span> <span class="o">=</span> <span class="n">MY_KEY</span>
-</pre></div>
-</div>
-<p>and place it in <code class="docutils literal notranslate"><span class="pre">~/.apigee/credentials</span></code>.</p>
-<p>As you can see, you can have multiple <code class="docutils literal notranslate"><span class="pre">profiles</span></code> defined in the configuration file. You can then specify which
-profile to use by using the <code class="docutils literal notranslate"><span class="pre">-P/--profile</span></code> option. If no profile is specified
-the <code class="docutils literal notranslate"><span class="pre">default</span></code> profile is used.</p>
-<section id="using-saml-authentication">
-<h3>Using SAML authentication<a class="headerlink" href="#using-saml-authentication" title="Link to this heading"></a></h3>
-<p>If you specified an <code class="docutils literal notranslate"><span class="pre">Identity</span> <span class="pre">zone</span> <span class="pre">name</span> <span class="pre">(to</span> <span class="pre">support</span> <span class="pre">SAML</span> <span class="pre">authentication)</span></code> during setup,
-the CLI will automatically use SAML authentication.
-If you are not currently signed in by your identity provider, you will be prompted to sign in:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ apigee apis list
-SSO authorization page has automatically been opened in your default browser.
-Follow the instructions in the browser to complete this authorization request.
-
-If your browser did not automatically open, go to the following URL and sign in:
-
-https://{zoneName}.login.apigee.com/passcode
-
-then copy the Temporary Authentication Code.
-
-Please enter the Temporary Authentication Code:
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">zoneName</span></code> will be the <code class="docutils literal notranslate"><span class="pre">Identity</span> <span class="pre">zone</span> <span class="pre">name</span></code> you previously configured.</p>
-<p>Refer to the official Apigee documentation to learn more about how to <a class="reference external" href="https://docs.apigee.com/api-platform/system-administration/using-saml">Access the Edge API with SAML</a>.</p>
+<p>For a machine user, supply the machine account credentials and set
+<code class="docutils literal notranslate"><span class="pre">APIGEE_CLI_IS_MACHINE_USER=true</span></code> to bypass the browser prompt.
+Unset it before returning to interactive SSO.</p>
 </section>
 </section>
-<section id="using-saml-with-automated-tasks">
-<h2>Using SAML with automated tasks<a class="headerlink" href="#using-saml-with-automated-tasks" title="Link to this heading"></a></h2>
-<p>The CLI also supports machine users as described in <a class="reference external" href="https://docs.apigee.com/private-cloud/v4.17.09/using-saml-automated-tasks">Using SAML with automated tasks</a> when SAML is enabled
-to support automation for common development tasks, such as test automation or Continuous Integration/Continuous Deployment (CI/CD).</p>
-<p>To tell the CLI that the current user <code class="docutils literal notranslate"><span class="pre">--profile</span></code> is a machine user and thus to not redirect you to an identity provider,
-you can set the following environment variable like so:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ export APIGEE_CLI_IS_MACHINE_USER=true
+<section id="deploy-a-proxy-or-shared-flow">
+<span id="deploy-api-proxy-bundles"></span><h2>Deploy a proxy or shared flow<a class="headerlink" href="#deploy-a-proxy-or-shared-flow" title="Link to this heading"></a></h2>
+<p><strong>API proxies</strong> use a directory. If your bundle contains
+<code class="docutils literal notranslate"><span class="pre">orders/apiproxy/</span></code>, pass <code class="docutils literal notranslate"><span class="pre">./orders</span></code>. The CLI creates the ZIP.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apigee<span class="w"> </span>apis<span class="w"> </span>deploy<span class="w"> </span>-n<span class="w"> </span>orders<span class="w"> </span>-e<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-d<span class="w"> </span>./orders
 </pre></div>
 </div>
-<p>To continue using an ordinary user, you will need to unset this variable or set it to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
-<p>Refer to the official Apigee documentation to learn more about identity zones: <a class="reference external" href="https://docs.apigee.com/api-platform/system-administration/saml-overview">SAML Overview</a>.</p>
-</section>
-<section id="deploy-api-proxy-bundles">
-<h2>Deploy API Proxy bundles<a class="headerlink" href="#deploy-api-proxy-bundles" title="Link to this heading"></a></h2>
-<p>You can also deploy API proxy bundles to Apigee.</p>
-<p>This command is an enhanced version of the Apigee API Proxy Deploy Tool.</p>
-<p>It supports a bunch of useful features such as MFA, SAML, seamless deployments and automatic handling of <code class="docutils literal notranslate"><span class="pre">missing</span></code> and broken deployments.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ apigee apis deploy -n API_NAME -e ENVIRONMENT -d DIRECTORY_WITH_APIPROXY
-</pre></div>
-</div>
-<p>Some notable options:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Deployment</span> <span class="n">options</span><span class="p">:</span> <span class="p">[</span><span class="n">mutually_exclusive</span><span class="p">]</span>
-                                <span class="n">The</span> <span class="n">deployment</span> <span class="n">options</span>
-  <span class="o">-</span><span class="n">i</span><span class="p">,</span> <span class="o">--</span><span class="n">import</span><span class="o">-</span><span class="n">only</span> <span class="o">/</span> <span class="o">-</span><span class="n">I</span><span class="p">,</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">import</span><span class="o">-</span><span class="n">only</span>
-                                <span class="kn">import</span> <span class="nn">only</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">deploy</span>
-  <span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="o">--</span><span class="n">seamless</span><span class="o">-</span><span class="n">deploy</span> <span class="o">/</span> <span class="o">-</span><span class="n">S</span><span class="p">,</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">seamless</span><span class="o">-</span><span class="n">deploy</span>
-                                <span class="n">seamless</span> <span class="n">deploy</span> <span class="n">the</span> <span class="n">bundle</span>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--import-only</span></code> to upload without deploying, or <code class="docutils literal notranslate"><span class="pre">--seamless-deploy</span></code>
+to replace the deployed revision with a grace period. These options are
+mutually exclusive.</p>
+<p><strong>Shared flows</strong> use a ZIP containing <code class="docutils literal notranslate"><span class="pre">sharedflowbundle/</span></code> or an existing
+revision number. Choose one of the following commands for the target
+environment. Deployment can undeploy other revisions in that environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apigee<span class="w"> </span>sharedflows<span class="w"> </span>deploy<span class="w"> </span>-n<span class="w"> </span>audit<span class="w"> </span>-e<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span>audit.zip
+apigee<span class="w"> </span>sharedflows<span class="w"> </span>deploy<span class="w"> </span>-n<span class="w"> </span>audit<span class="w"> </span>-e<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-r<span class="w"> </span><span class="m">4</span>
 </pre></div>
 </div>
 </section>
-<section id="cleaning-up-undeployed-revisions">
-<h2>Cleaning up undeployed revisions<a class="headerlink" href="#cleaning-up-undeployed-revisions" title="Link to this heading"></a></h2>
-<p>If deploying via CI/CD you may end up with a lot of undeployed revisions. In this case, you can
-make use of the <code class="docutils literal notranslate"><span class="pre">clean</span></code> command to delete all undeployed revisions.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ apigee apis clean -n API_NAME
+<section id="clean-up-undeployed-revisions">
+<span id="cleaning-up-undeployed-revisions"></span><h2>Clean up undeployed revisions<a class="headerlink" href="#clean-up-undeployed-revisions" title="Link to this heading"></a></h2>
+<p>Preview which revisions of <code class="docutils literal notranslate"><span class="pre">orders</span></code> would be deleted while keeping
+the three newest undeployed revisions. Revisions deployed in any
+environment are preserved.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apigee<span class="w"> </span>apis<span class="w"> </span>clean<span class="w"> </span>-n<span class="w"> </span>orders<span class="w"> </span>--save-last<span class="w"> </span><span class="m">3</span><span class="w"> </span>--dry-run
 </pre></div>
 </div>
-<p>You can also specify to keep the last few revisions:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ apigee apis clean -n API_NAME --save-last INTEGER
-</pre></div>
+<p>Remove <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> only when you want to delete the listed revisions.</p>
+</section>
+<section id="sync-environment-resources">
+<span id="push-commands"></span><h2>Sync environment resources<a class="headerlink" href="#sync-environment-resources" title="Link to this heading"></a></h2>
+<p>Each <code class="docutils literal notranslate"><span class="pre">push</span></code> reads the resource name from a JSON file and creates or
+updates that resource in the selected environment.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A key value map (KVM) push deletes remote keys missing from the local
+<code class="docutils literal notranslate"><span class="pre">entry</span></code> list. Check that the file contains every key you want to keep.</p>
 </div>
-<p>To only show which revisions will be deleted but not actually delete anything, use the following option:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">--</span><span class="n">dry</span><span class="o">-</span><span class="n">run</span> <span class="o">/</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">dry</span><span class="o">-</span><span class="n">run</span>  <span class="n">show</span> <span class="n">revisions</span> <span class="n">to</span> <span class="n">be</span> <span class="n">deleted</span> <span class="n">but</span> <span class="n">do</span> <span class="ow">not</span> <span class="n">delete</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apigee<span class="w"> </span>keyvaluemaps<span class="w"> </span>push<span class="w"> </span>-e<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span>settings.json
+apigee<span class="w"> </span>targetservers<span class="w"> </span>push<span class="w"> </span>-e<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span>backend.json
+apigee<span class="w"> </span>caches<span class="w"> </span>push<span class="w"> </span>-e<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span>sessions.json
 </pre></div>
 </div>
 </section>
-<section id="push-commands">
-<h2>Push commands<a class="headerlink" href="#push-commands" title="Link to this heading"></a></h2>
-<p>Some commands support the <code class="docutils literal notranslate"><span class="pre">push</span></code> subcommand which combines API calls to manage the creation, update and sometimes deletion of resources using a single command.</p>
-<p>Push commands read JSON from a file and can be invoked like so:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ apigee keyvaluemaps push -e ENVIRONMENT -f FILENAME
+<section id="create-a-plugin">
+<span id="id1"></span><h2>Create a plugin<a class="headerlink" href="#create-a-plugin" title="Link to this heading"></a></h2>
+<p>Plugins add commands directly under <code class="docutils literal notranslate"><span class="pre">apigee</span></code>. The default template
+includes a <code class="docutils literal notranslate"><span class="pre">hello</span></code> command with examples of Click options and file handling.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apigee<span class="w"> </span>plugins<span class="w"> </span>new<span class="w"> </span>demo
+apigee<span class="w"> </span>demo<span class="w"> </span>hello<span class="w"> </span><span class="s2">&quot;Hello, World!&quot;</span><span class="w"> </span>--format<span class="w"> </span>json
 </pre></div>
 </div>
-<p>This will create the KVM if it does not exist, and update it if it does.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--template</span> <span class="pre">minimal</span></code> for a greeting or <code class="docutils literal notranslate"><span class="pre">--template</span> <span class="pre">api</span></code> for a JSON
+client. Underscores in the plugin name become hyphens in the command.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apigee<span class="w"> </span>plugins<span class="w"> </span>new<span class="w"> </span>welcome<span class="w"> </span>--template<span class="w"> </span>minimal
+apigee<span class="w"> </span>welcome<span class="w"> </span>greet<span class="w"> </span>Ada
+
+apigee<span class="w"> </span>plugins<span class="w"> </span>new<span class="w"> </span>repo_info<span class="w"> </span>--template<span class="w"> </span>api
+apigee<span class="w"> </span>repo-info<span class="w"> </span>fetch<span class="w"> </span>https://api.github.com/repos/python/cpython
+</pre></div>
+</div>
+<p>To transfer a plugin, copy its directory into <code class="docutils literal notranslate"><span class="pre">~/.apigee/plugins/</span></code> on
+the destination system and install its dependencies.</p>
 </section>
 </section>
 
@@ -239,13 +202,13 @@ make use of the <code class="docutils literal notranslate"><span class="pre">cle
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="source/modules.html" class="btn btn-neutral float-right" title="apigee" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="help.html" class="btn btn-neutral float-right" title="Help and troubleshooting" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2020, Matthew Delotavo.</p>
+    <p>&#169; Copyright 2020-2026, Matthew Delotavo.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

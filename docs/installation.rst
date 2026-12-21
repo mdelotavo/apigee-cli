@@ -1,21 +1,13 @@
 Installation
 ============
 
-The easiest way to install apigee-cli is to use `pip`_ in a ``virtualenv``::
+Install the ``apigeecli`` package with pip. The command it provides is
+``apigee``.
 
-    $ pip install apigeecli
+.. code-block:: bash
 
-or, if you are not installing in a ``virtualenv``, to install globally::
+   python -m pip install apigeecli
 
-    $ sudo pip install apigeecli
+To upgrade an existing installation, use ``python -m pip install --upgrade apigeecli``.
 
-or for your user::
-
-    $ pip install --user apigeecli
-
-If you have the apigee-cli installed and want to upgrade to the latest version
-you can run::
-
-    $ pip install --upgrade apigeecli
-
-.. _pip: http://www.pip-installer.org/en/latest/
+See the :doc:`quickstart` to connect to your Apigee Edge organization.

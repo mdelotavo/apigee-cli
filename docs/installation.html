@@ -4,32 +4,33 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Installation &mdash; apigee-cli 0.x.x documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=371f806f" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=30f05f40" />
+  <title>Installation &mdash; Apigee CLI 0.58.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/apigee.css?v=195583f1" />
 
   
   <!--[if lt IE 9]>
     <script src="_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="_static/jquery.js?v=5be48651"></script>
+        <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=369d1ff3"></script>
-        <script src="_static/doctools.js?v=b682be12"></script>
-        <script src="_static/sphinx_highlight.js?v=4825356b"></script>
+        <script src="_static/documentation_options.js?v=f1368b61"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Quickstart" href="quickstart.html" />
-    <link rel="prev" title="Welcome to the Apigee Management API command-line interface documentation!" href="index.html" /> 
+    <link rel="prev" title="Apigee CLI" href="index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+        <div class="wy-side-nav-search"  style="background: #12364a" >
 
           
           
@@ -44,28 +45,28 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="help.html">Help and troubleshooting</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<p class="caption" role="heading"><span class="caption-text">Python reference</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="source/modules.html">apigee</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source/modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="genindex.html">General index</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="license.html">Apache License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="license.html#contact">Contact</a></li>
 <li class="toctree-l1"><a class="reference internal" href="disclaimer.html">Disclaimer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="help.html">Need Help</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #12364a" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">apigee-cli</a>
       </nav>
@@ -87,37 +88,27 @@
              
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
-<p>The easiest way to install apigee-cli is to use <a class="reference external" href="http://www.pip-installer.org/en/latest/">pip</a> in a <code class="docutils literal notranslate"><span class="pre">virtualenv</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pip install apigeecli
+<p>Install the <code class="docutils literal notranslate"><span class="pre">apigeecli</span></code> package with pip. The command it provides is
+<code class="docutils literal notranslate"><span class="pre">apigee</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>apigeecli
 </pre></div>
 </div>
-<p>or, if you are not installing in a <code class="docutils literal notranslate"><span class="pre">virtualenv</span></code>, to install globally:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ sudo pip install apigeecli
-</pre></div>
-</div>
-<p>or for your user:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pip install --user apigeecli
-</pre></div>
-</div>
-<p>If you have the apigee-cli installed and want to upgrade to the latest version
-you can run:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pip install --upgrade apigeecli
-</pre></div>
-</div>
+<p>To upgrade an existing installation, use <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--upgrade</span> <span class="pre">apigeecli</span></code>.</p>
+<p>See the <a class="reference internal" href="quickstart.html"><span class="doc">Quickstart</span></a> to connect to your Apigee Edge organization.</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="Welcome to the Apigee Management API command-line interface documentation!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="index.html" class="btn btn-neutral float-left" title="Apigee CLI" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="quickstart.html" class="btn btn-neutral float-right" title="Quickstart" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2020, Matthew Delotavo.</p>
+    <p>&#169; Copyright 2020-2026, Matthew Delotavo.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

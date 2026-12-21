@@ -12,6 +12,14 @@ apigee.plugins.commands module
    :undoc-members:
    :show-inheritance:
 
+apigee.plugins.templates module
+-------------------------------
+
+.. automodule:: apigee.plugins.templates
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 Module contents
 ---------------
 

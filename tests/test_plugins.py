@@ -1,4 +1,5 @@
 import json
+import shlex
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -6,6 +7,7 @@ from unittest.mock import patch
 
 from click.testing import CliRunner
 
+from apigee import __main__ as main
 from apigee.plugins import commands
 from apigee.utils import load_plugins
 
@@ -39,7 +41,43 @@ class PluginTests(unittest.TestCase):
         plugins = {}
         load_plugins(self.root / "sample/__init__.py", plugins)
         self.assertIn("hello", plugins["sample"].commands)
+        self.assertIsInstance(commands.plugin_info("sample")["Requires"], str)
         self.assertEqual(self.runner.invoke(commands.plugins, ["new", "sample"]).exit_code, 1)
+
+    @patch("requests.get")
+    def test_template_examples_run_as_top_level_commands(self, get):
+        get.return_value.json.return_value = {"ok": True}
+        for template, command in [("default", "hello"), ("minimal", "greet"), ("api", "fetch")]:
+            with self.subTest(template=template), patch.object(main.cli, "commands", {}):
+                name = f"my_{template}"
+                args = ["new", name, "--template", template, "--requires-format", "array"]
+                result = self.runner.invoke(commands.plugins, args)
+                self.assertEqual(result.exit_code, 0, result.output)
+                requirements = commands.plugin_info(name)["Requires"]
+                self.assertIsInstance(requirements, list)
+                self.assertEqual(any(req.startswith("requests") for req in requirements), template == "api")
+
+                plugins = {}
+                load_plugins(self.root / name / "__init__.py", plugins)
+                main.cli.add_command(plugins[name])
+                examples = [shlex.split(line) for line in result.output.splitlines() if line.strip().startswith("apigee my-")]
+                self.assertEqual(len(examples), 2)
+                for example in examples:
+                    self.assertEqual(example[:3], ["apigee", f"my-{template}", command])
+                    invoked = self.runner.invoke(main.cli, example[1:])
+                    self.assertEqual(invoked.exit_code, 0, invoked.output)
+                if template == "minimal":
+                    self.assertIn("Hello, Ada!", invoked.output)
+                elif template == "api":
+                    self.assertEqual(json.loads(invoked.output), {"ok": True})
+                    get.assert_called_once_with("https://api.github.com/repos/python/cpython", timeout=10)
+                else:
+                    self.assertEqual(json.loads(invoked.output)["message"], "Hello, World!")
+
+    def test_unknown_template_does_not_create_plugin(self):
+        result = self.runner.invoke(commands.plugins, ["new", "sample", "--template", "unknown"])
+        self.assertEqual(result.exit_code, 2)
+        self.assertFalse((self.root / "sample").exists())
 
     def test_requirements_formats(self):
         for requires in ["click requests", ["click", " requests ", ""]]:
