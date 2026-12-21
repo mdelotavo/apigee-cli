@@ -21,9 +21,9 @@ def _client(username, password, mfa_secret, token, zonename, org, name=None):
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("-b", "--body", required=True)
+@click.option("-n", "--name", required=True, help="Target server name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-b", "--body", required=True, help="Request body as a JSON string.")
 def create(username, password, mfa_secret, token, zonename, org, profile, name, environment, body, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).create(environment, body).text)
 
@@ -32,8 +32,8 @@ def create(username, password, mfa_secret, token, zonename, org, profile, name, 
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
+@click.option("-n", "--name", required=True, help="Target server name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
 def delete(username, password, mfa_secret, token, zonename, org, profile, name, environment, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).delete(environment).text)
 
@@ -43,7 +43,7 @@ def delete(username, password, mfa_secret, token, zonename, org, profile, name, 
 @common_prefix_options
 @common_silent_options
 @common_verbose_options
-@click.option("-e", "--environment", required=True)
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
 def list(username, password, mfa_secret, token, zonename, org, profile, environment, prefix, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).list(environment, prefix=prefix))
 
@@ -52,8 +52,8 @@ def list(username, password, mfa_secret, token, zonename, org, profile, environm
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
+@click.option("-n", "--name", required=True, help="Target server name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
 def get(username, password, mfa_secret, token, zonename, org, profile, name, environment, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).get(environment).text)
 
@@ -62,9 +62,9 @@ def get(username, password, mfa_secret, token, zonename, org, profile, name, env
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("-b", "--body", required=True)
+@click.option("-n", "--name", required=True, help="Target server name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-b", "--body", required=True, help="Request body as a JSON string.")
 def update(username, password, mfa_secret, token, zonename, org, profile, name, environment, body, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).update(environment, body).text)
 
@@ -73,12 +73,13 @@ def update(username, password, mfa_secret, token, zonename, org, profile, name, 
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-e", "--environment", required=True)
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
 @click.option(
   "-f",
   "--file",
   type=click.Path(exists=True, dir_okay=False, file_okay=True),
   required=True,
+  help="Path to the input JSON file.",
 )
 def push(username, password, mfa_secret, token, zonename, org, profile, environment, file, **_):
     _client(username, password, mfa_secret, token, zonename, org).push(environment, file)

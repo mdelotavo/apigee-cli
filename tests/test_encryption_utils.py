@@ -4,17 +4,13 @@ from apigee.encryption_utils import (ENCRYPTED_HEADER_BEGIN, ENCRYPTED_HEADER_EN
 
 
 class TestEncryptionUtils(unittest.TestCase):
-    ciphertext = None
+    secret = "password123!"
+    plaintext = "Hello, World!"
 
-    @classmethod
-    def setUpClass(cls):
-        cls.secret = "password123!"
-        cls.plaintext = "Hello, World!"
-        cls.ciphertext = f"{ENCRYPTED_HEADER_BEGIN}{encrypt_with_gpg(cls.secret, cls.plaintext)}{ENCRYPTED_HEADER_END}"
-
-    def test_decrypt_with_gpg_encoded(self):
-        result = decrypt_with_gpg(self.secret, self.ciphertext, encoded=True)
-        self.assertEqual(result, self.plaintext)
+    def test_gpg_round_trip(self):
+        payload = encrypt_with_gpg(self.secret, self.plaintext)
+        ciphertext = f"{ENCRYPTED_HEADER_BEGIN}{payload}{ENCRYPTED_HEADER_END}"
+        self.assertEqual(decrypt_with_gpg(self.secret, ciphertext), self.plaintext)
 
     def test_decrypt_with_gpg_encoded_plaintext_none(self):
         result = decrypt_with_gpg(self.secret, None, encoded=True)

@@ -22,7 +22,7 @@ def _client(username, password, mfa_secret, token, zonename, org, name=None):
 @common_prefix_options
 @common_silent_options
 @common_verbose_options
-@click.option("-e", "--environment", required=True)
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
 def list(username, password, mfa_secret, token, zonename, org, profile, environment, prefix, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).list(environment, prefix=prefix))
 
@@ -31,7 +31,7 @@ def list(username, password, mfa_secret, token, zonename, org, profile, environm
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
+@click.option("-n", "--name", required=True, help="Reference name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
 def get(username, password, mfa_secret, token, zonename, org, profile, name, environment, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).get(environment).text)

@@ -8,7 +8,7 @@ from apigee.apis.exporter import ApiBundleExporter
 from apigee.auth import common_auth_options, generate_authentication
 from apigee.prefix import common_prefix_options
 from apigee.silent import common_silent_options
-from apigee.types import Struct
+from apigee.types import DeploymentOptions
 from apigee.verbose import common_verbose_options
 
 
@@ -25,8 +25,8 @@ def _client(username, password, mfa_secret, token, zonename, org):
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("-r", "--revision-number", type=int, required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
+@click.option("-r", "--revision-number", type=int, required=True, help="Revision number.")
 def delete_revision(username, password, mfa_secret, token, zonename, org, profile, name, revision_number, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).delete_api_proxy_revision(name, revision_number).text)
 
@@ -35,11 +35,11 @@ def delete_revision(username, password, mfa_secret, token, zonename, org, profil
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("-r", "--revision-number", type=int, required=True)
-@click.option("--delay", type=int, default=0)
-@click.option("--override/--no-override", default=False)
+@click.option("-n", "--name", required=True, help="API proxy name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-r", "--revision-number", type=int, required=True, help="Revision number.")
+@click.option("--delay", type=int, default=0, help="Seconds to wait before retiring the previous revision.")
+@click.option("--override/--no-override", default=False, help="Replace the deployed revision.")
 def deploy_revision(username, password, mfa_secret, token, zonename, org, profile, name, environment, revision_number, delay, override, **_):
     console.echo(
       _client(username, password, mfa_secret, token, zonename,
@@ -47,13 +47,13 @@ def deploy_revision(username, password, mfa_secret, token, zonename, org, profil
     )
 
 
-@apis.command(help="Delete undeployed revisions.")
+@apis.command(help="Delete revisions unused in every environment. Preview the selection with --dry-run.")
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--save-last", type=int, default=0)
-@click.option("--dry-run/--no-dry-run", default=False)
+@click.option("-n", "--name", required=True, help="API proxy name.")
+@click.option("--save-last", type=int, default=0, help="Keep this many newest undeployed revisions.")
+@click.option("--dry-run/--no-dry-run", default=False, help="List revisions without deleting them.")
 def clean(username, password, mfa_secret, token, zonename, org, profile, name, save_last, dry_run, **_):
     _client(username, password, mfa_secret, token, zonename, org).delete_undeployed_revisions(name, save_last=save_last, dry_run=dry_run)
 
@@ -62,7 +62,7 @@ def clean(username, password, mfa_secret, token, zonename, org, profile, name, s
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
 def delete(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     _client(username, password, mfa_secret, token, zonename, org).delete_api_proxy(name)
 
@@ -71,9 +71,9 @@ def delete(username, password, mfa_secret, token, zonename, org, profile, name, 
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("-r", "--revision-number", type=int, required=True)
-@click.option("-O", "--output-file", default=None)
+@click.option("-n", "--name", required=True, help="API proxy name.")
+@click.option("-r", "--revision-number", type=int, required=True, help="Revision number.")
+@click.option("-O", "--output-file", default=None, help="Destination ZIP file.")
 def export(username, password, mfa_secret, token, zonename, org, profile, name, revision_number, output_file, **_):
     _client(username, password, mfa_secret, token, zonename, org).export_api_proxy(
       name,
@@ -87,7 +87,7 @@ def export(username, password, mfa_secret, token, zonename, org, profile, name, 
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
 def get(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).get_api_proxy(name).text)
 
@@ -105,7 +105,7 @@ def list(username, password, mfa_secret, token, zonename, org, profile, prefix, 
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
 def list_revisions(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).list_api_proxy_revisions(name).text)
 
@@ -114,9 +114,9 @@ def list_revisions(username, password, mfa_secret, token, zonename, org, profile
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("-r", "--revision-number", type=int, required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-r", "--revision-number", type=int, required=True, help="Revision number.")
 def undeploy_revision(username, password, mfa_secret, token, zonename, org, profile, name, environment, revision_number, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).undeploy_api_proxy_revision(name, environment, revision_number).text)
 
@@ -125,9 +125,9 @@ def undeploy_revision(username, password, mfa_secret, token, zonename, org, prof
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("-r", "--revision-number", type=int, required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-r", "--revision-number", type=int, required=True, help="Revision number.")
 def force_undeploy_revision(username, password, mfa_secret, token, zonename, org, profile, name, environment, revision_number, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).force_undeploy_api_proxy_revision(name, environment, revision_number).text)
 
@@ -136,11 +136,11 @@ def force_undeploy_revision(username, password, mfa_secret, token, zonename, org
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("-r", "--revision-number", type=int, required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("--work-tree")
-@click.option("--force/--no-force", "-f/-F", default=False)
+@click.option("-n", "--name", required=True, help="API proxy name.")
+@click.option("-r", "--revision-number", type=int, required=True, help="Revision number.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("--work-tree", help="Local directory for the exported bundle.")
+@click.option("--force/--no-force", "-f/-F", default=False, help="Allow overwriting existing files.")
 def pull(username, password, mfa_secret, token, zonename, org, profile, name, revision_number, environment, work_tree, force, **_):
 
     exporter = ApiBundleExporter(
@@ -154,24 +154,25 @@ def pull(username, password, mfa_secret, token, zonename, org, profile, name, re
     exporter.export(name, force=force)
 
 
-@apis.command(help="Deploy API from local bundle.")
+@apis.command(help="Import and deploy an API proxy from a directory containing apiproxy/. ZIP files are not accepted.")
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-e", "--environment", required=True)
-@click.option("-n", "--name", required=True)
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-n", "--name", required=True, help="API proxy name.")
 @click.option(
   "-d",
   "--directory",
   type=click.Path(exists=True, dir_okay=True, file_okay=False),
   required=True,
+  help="Bundle directory containing apiproxy/. The CLI creates the ZIP.",
 )
 @optgroup.group("Deployment options", cls=MutuallyExclusiveOptionGroup)
-@optgroup.option("--import-only/--no-import-only", "-i/-I", default=False)
-@optgroup.option("--seamless-deploy/--no-seamless-deploy", "-s/-S", default=False)
+@optgroup.option("--import-only/--no-import-only", "-i/-I", default=False, help="Import a new revision without deploying it.")
+@optgroup.option("--seamless-deploy/--no-seamless-deploy", "-s/-S", default=False, help="Deploy with override and a grace period.")
 def deploy(username, password, mfa_secret, token, zonename, org, profile, name, directory, import_only, seamless_deploy, environment, **_):
     deploy_tool(
-      Struct(
+      DeploymentOptions(
         username=username,
         password=password,
         directory=directory,

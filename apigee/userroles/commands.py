@@ -25,7 +25,7 @@ def _client(username, password, mfa_secret, token, zonename, org, name=None):
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--names", multiple=True, required=True)
+@click.option("-n", "--names", multiple=True, required=True, help="Role name. Repeat for multiple roles.")
 def create(username, password, mfa_secret, token, zonename, org, profile, names, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).create(names).text)
 
@@ -34,7 +34,7 @@ def create(username, password, mfa_secret, token, zonename, org, profile, names,
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
 def delete(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).delete().text)
 
@@ -43,7 +43,7 @@ def delete(username, password, mfa_secret, token, zonename, org, profile, name, 
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
 def get(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).get().text)
 
@@ -65,8 +65,8 @@ def list(username, password, mfa_secret, token, zonename, org, profile, **_):
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--user-email", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
+@click.option("--user-email", required=True, help="User email address.")
 def add_user(username, password, mfa_secret, token, zonename, org, profile, name, user_email, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).add_user(user_email).text)
 
@@ -75,8 +75,8 @@ def add_user(username, password, mfa_secret, token, zonename, org, profile, name
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--user-email", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
+@click.option("--user-email", required=True, help="User email address.")
 def remove_user(username, password, mfa_secret, token, zonename, org, profile, name, user_email, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).remove_user(user_email).text)
 
@@ -85,7 +85,7 @@ def remove_user(username, password, mfa_secret, token, zonename, org, profile, n
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
 def get_users(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).list_users().text)
 
@@ -94,8 +94,8 @@ def get_users(username, password, mfa_secret, token, zonename, org, profile, nam
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--user-email", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
+@click.option("--user-email", required=True, help="User email address.")
 def verify_membership(username, password, mfa_secret, token, zonename, org, profile, name, user_email, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).verify_user(user_email).text)
 
@@ -109,8 +109,8 @@ def verify_membership(username, password, mfa_secret, token, zonename, org, prof
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("-b", "--body", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
+@click.option("-b", "--body", required=True, help="Request body as a JSON string.")
 def add_permissions(username, password, mfa_secret, token, zonename, org, profile, name, body, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).add_permissions(body).text)
 
@@ -119,8 +119,8 @@ def add_permissions(username, password, mfa_secret, token, zonename, org, profil
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--resource-path", default=None)
+@click.option("-n", "--name", required=True, help="Role name.")
+@click.option("--resource-path", default=None, help="Resource path for the permission.")
 def get_permissions(username, password, mfa_secret, token, zonename, org, profile, name, resource_path, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).get_permissions(resource_path).text)
 
@@ -129,7 +129,7 @@ def get_permissions(username, password, mfa_secret, token, zonename, org, profil
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
 def list_permissions(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).get_permissions().text)
 
@@ -138,9 +138,9 @@ def list_permissions(username, password, mfa_secret, token, zonename, org, profi
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--permission", required=True)
-@click.option("--resource-path", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
+@click.option("--permission", required=True, help="Permission to check or remove.")
+@click.option("--resource-path", required=True, help="Resource path for the permission.")
 def delete_permission(username, password, mfa_secret, token, zonename, org, profile, name, permission, resource_path, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).delete_permission(permission, resource_path).text)
 
@@ -149,8 +149,8 @@ def delete_permission(username, password, mfa_secret, token, zonename, org, prof
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--resource-path", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
+@click.option("--resource-path", required=True, help="Resource path for the permission.")
 def delete_resource(username, password, mfa_secret, token, zonename, org, profile, name, resource_path, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).delete_resource_permissions(resource_path).text)
 
@@ -159,8 +159,8 @@ def delete_resource(username, password, mfa_secret, token, zonename, org, profil
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--permission", required=True)
-@click.option("--resource-path", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
+@click.option("--permission", required=True, help="Permission to check or remove.")
+@click.option("--resource-path", required=True, help="Resource path for the permission.")
 def verify_permission(username, password, mfa_secret, token, zonename, org, profile, name, permission, resource_path, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).verify_permission(permission, resource_path).text)

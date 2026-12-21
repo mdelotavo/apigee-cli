@@ -17,7 +17,7 @@ from apigee.exceptions import log_and_echo_http_error
 from apigee.keyvaluemaps.keyvaluemaps import Keyvaluemaps
 from apigee.permissions.permissions import Permissions
 from apigee.targetservers.targetservers import Targetservers
-from apigee.types import APIGEE_API_CHOICES, Struct, empty_snapshot
+from apigee.types import APIGEE_API_CHOICES, empty_snapshot
 from apigee.userroles.userroles import Userroles
 from apigee.utils import extract_zip, filter_empty, write_file
 

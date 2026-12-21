@@ -33,51 +33,35 @@ The Apigee Edge command-line interface is an **unofficial Python CLI** built to 
 - Supports common API management workflows
 
 
----------------
-Recently Tested
----------------
-The following commands and features were validated during final updates and refactoring:
+---------
+Changelog
+---------
 
+**Major refactoring through August 2026**
 
-Authentication
+- **Manually verified at the time.** SSO login, ``apis deploy`` and
+  ``apis pull``. The ``list`` and ``get`` commands worked for API proxies,
+  KVMs, caches, target servers, shared flows and apps. The ``push`` and
+  ``delete`` commands worked for KVMs, caches and target servers.
+- **Limited testing.** Core backups and the new ``--async`` mode appeared
+  to work. A fix restored user role downloads during backups. Basic and
+  MFA authentication were not actively tested.
 
-- SSO login flow (primary supported method)
-- Basic auth (not actively tested)
-- MFA auth (not actively tested)
+**21 December 2026**
 
-
-
-Core Functionality
-
-- ``list`` and ``get`` subcommands for:
-  
-  - apis
-  - keyvaluemaps
-  - caches
-  - targetservers
-  - sharedflows
-  - apps
-
-
-- ``apis`` subcommands:
-
-  - ``deploy``
-  - ``pull``
-
-- ``push`` and ``delete`` commands for:
-
-  - keyvaluemaps
-  - caches
-  - targetservers
-
-- ``backups`` command:
-  
-  - Core functionality appears to work, but testing has been limited
-  - New ``--async`` feature has been introduced and appears to function correctly
-  - Fixed issue where user roles were not being downloaded correctly during backups
-
-- More commands and features will be tested and added here over time.
-
+- **Fix.** ``apigee userroles add-permissions`` now posts to the role's
+  ``/permissions`` endpoint. Requests previously failed at ``/resourcepermissions``.
+- **Fix.** ``apis clean`` now reads deployed revision IDs correctly across
+  environments. Use ``--dry-run`` to preview deletions and ``--save-last N``
+  to retain the newest N undeployed revisions.
+- **Automated tests.** Added offline checks for command help, HTTP methods,
+  role permissions, bundle handling, synchronous and asynchronous backups,
+  plugin generation, log rotation and the management examples below.
+  These tests use mocked services and do not verify a live Edge organization.
+- **Implementation.** Replaced internal attribute containers with dataclasses,
+  isolated each backup's snapshot and kept recent log lines within the size limit.
+- **CLI and documentation.** Clarified deployment inputs, plugin transfer
+  instructions and command options. Added common management examples.
 
 -----------
 Deprecation
@@ -184,6 +168,56 @@ Run the following command to get a list of API proxies in your ``default`` Apige
 
     $ apigee apis list
     ["helloworld", "oauth"]
+
+^^^^^^^^^^^^^^^^^^^
+Management examples
+^^^^^^^^^^^^^^^^^^^
+
+These examples use your configured organization and the ``test`` environment.
+Replace the sample names and revision numbers before running them. Deployment
+can replace other revisions in the selected environment.
+
+**API proxies**. Place the ``apiproxy/`` folder inside ``orders/``. Pass the
+parent directory to ``deploy``, which creates the ZIP for you. Add
+``--import-only`` to upload without deploying::
+
+    apigee apis list
+    apigee apis get -n orders
+    apigee apis deploy -e test -n orders -d ./orders
+    apigee apis list-revisions -n orders
+    apigee apis deploy-revision -e test -n orders -r 4
+    apigee deployments get -n orders
+
+**Shared flows**. Choose one deployment source. Use ``-f`` to import a ZIP
+containing ``sharedflowbundle/`` or ``-r`` to deploy an existing revision::
+
+    apigee sharedflows list
+    apigee sharedflows revisions -n audit
+    apigee sharedflows deploy -e test -n audit -f audit.zip
+    apigee sharedflows deploy -e test -n audit -r 4
+    apigee sharedflows deployments -n audit
+
+**Environment resources**. Each push reads the resource name from a JSON
+file. Review the complete ``entry`` list before pushing a KVM. Sync removes
+remote keys missing from the local file. Target server and cache pushes
+create or update the named resource::
+
+    apigee keyvaluemaps list -e test
+    apigee keyvaluemaps get -e test -n settings
+    apigee keyvaluemaps push -e test -f settings.json
+    apigee targetservers get -e test -n backend
+    apigee targetservers push -e test -f backend.json
+    apigee caches list -e test
+    apigee caches push -e test -f sessions.json
+
+**Organization resources**::
+
+    apigee apiproducts list
+    apigee developers list
+    apigee userroles list
+
+Use ``apigee COMMAND SUBCOMMAND --help`` for options or see the
+`full documentation <https://mdelotavo.github.io/apigee-cli/>`_.
 
 ^^^^^^^^^^^^^^^
 Troubleshooting
@@ -365,7 +399,7 @@ Create a new local plugin::
 
 Show the generated command help::
 
-   apigee run test hello --help
+   apigee test hello --help
 
 Run the example command::
 

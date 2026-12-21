@@ -72,6 +72,7 @@ def _take_snapshot(**kwargs):
   "--target-directory",
   type=click.Path(exists=False, dir_okay=True, file_okay=False, resolve_path=False),
   required=True,
+  help="Directory for downloaded snapshots.",
 )
 @click.option(
   "--apis",
@@ -79,6 +80,7 @@ def _take_snapshot(**kwargs):
   multiple=True,
   default=APIGEE_API_CHOICES,
   show_default=True,
+  help="Resource type to back up. Repeat for more types.",
 )
 @click.option(
   "-e",
@@ -86,6 +88,7 @@ def _take_snapshot(**kwargs):
   multiple=True,
   default=["test", "prod"],
   show_default=True,
+  help="Environment to back up. Repeat for more environments.",
 )
 @click.option(
   "--async",

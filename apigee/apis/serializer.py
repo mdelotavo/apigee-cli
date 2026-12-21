@@ -7,7 +7,9 @@ class ApisSerializer:
 
     @staticmethod
     def filter_deployed_revisions(details):
-        return list({rev["revision"] for env in details for rev in env.get("revision", [])})
+        # Normalized deployments contain IDs. Older callers may still pass records.
+        revisions = (rev for env in details for rev in env.get("revision", []))
+        return list({rev["revision"] if isinstance(rev, dict) else rev for rev in revisions})
 
     @staticmethod
     def filter_deployment_details(details):
@@ -18,8 +20,8 @@ class ApisSerializer:
 
     @staticmethod
     def filter_undeployed_revisions(all_revisions, deployed_revisions, save_last=0):
-        deployed = set(deployed_revisions)
-        undeployed = sorted(int(r) for r in all_revisions if r not in deployed)
+        deployed = set(map(int, deployed_revisions))
+        undeployed = sorted(r for r in map(int, all_revisions) if r not in deployed)
         return drop_last(undeployed, save_last)
 
     @staticmethod

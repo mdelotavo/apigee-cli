@@ -52,20 +52,22 @@ def _client(username, password, mfa_secret, token, zonename, org, name):
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="API proxy or shared flow name.")
 @click.option(
   "--format",
   default="table",
   type=click.Choice(["json", "table"], case_sensitive=False),
+  help="Output format.",
 )
-@click.option("--showindex/--no-showindex", default=False)
+@click.option("--showindex/--no-showindex", default=False, help="Show row numbers.")
 @click.option(
   "--tablefmt",
   type=click.Choice(TABLEFMT_CHOICES, case_sensitive=False),
   default="plain",
   show_default=True,
+  help="Table layout.",
 )
-@click.option("--revision-name-only/--no-revision-name-only", "-r/-R", default=False)
+@click.option("--revision-name-only/--no-revision-name-only", "-r/-R", default=False, help="Show only revision names.")
 def get(username, password, mfa_secret, token, zonename, org, profile, name, format, showindex, tablefmt, revision_name_only, **_):
     console.echo(
       _client(username, password, mfa_secret, token, zonename, org, name).get_api_proxy_deployment_details(
@@ -85,20 +87,22 @@ def get(username, password, mfa_secret, token, zonename, org, profile, name, for
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="API proxy or shared flow name.")
 @click.option(
   "--format",
   default="table",
   type=click.Choice(["json", "table"], case_sensitive=False),
+  help="Output format.",
 )
-@click.option("--showindex/--no-showindex", default=False)
+@click.option("--showindex/--no-showindex", default=False, help="Show row numbers.")
 @click.option(
   "--tablefmt",
   type=click.Choice(TABLEFMT_CHOICES, case_sensitive=False),
   default="plain",
   show_default=True,
+  help="Table layout.",
 )
-@click.option("--revision-name-only/--no-revision-name-only", "-r/-R", default=False)
+@click.option("--revision-name-only/--no-revision-name-only", "-r/-R", default=False, help="Show only revision names.")
 def get_shared_flow(
   username,
   password,

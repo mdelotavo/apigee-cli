@@ -40,9 +40,9 @@ def _client(**kwargs):
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("-b", "--body", required=True)
+@click.option("-n", "--name", required=True, help="Key value map name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-b", "--body", required=True, help="Request body as a JSON string.")
 def create(**kwargs):
     console.echo(_client(**kwargs).create_keyvaluemap(kwargs["environment"], kwargs["body"]).text)
 
@@ -51,8 +51,8 @@ def create(**kwargs):
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
+@click.option("-n", "--name", required=True, help="Key value map name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
 def delete(**kwargs):
     console.echo(_client(**kwargs).delete_keyvaluemap(kwargs["environment"]).text)
 
@@ -61,8 +61,8 @@ def delete(**kwargs):
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
+@click.option("-n", "--name", required=True, help="Key value map name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
 def get(**kwargs):
     console.echo(_client(**kwargs).get_keyvaluemap(kwargs["environment"]).text)
 
@@ -72,7 +72,7 @@ def get(**kwargs):
 @common_prefix_options
 @common_silent_options
 @common_verbose_options
-@click.option("-e", "--environment", required=True)
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
 def list(**kwargs):
     console.echo(_client(**kwargs).list_keyvaluemaps(
       kwargs["environment"],
@@ -84,9 +84,9 @@ def list(**kwargs):
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("-b", "--body", required=True)
+@click.option("-n", "--name", required=True, help="Key value map name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-b", "--body", required=True, help="Request body as a JSON string.")
 def update(**kwargs):
     console.echo(_client(**kwargs).create_keyvaluemap(kwargs["environment"], kwargs["body"]).text)
 
@@ -97,10 +97,10 @@ def update(**kwargs):
 
 
 @keyvaluemaps.command(help="Create a KVM entry.")
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("--entry-name", required=True)
-@click.option("--entry-value", required=True)
+@click.option("-n", "--name", required=True, help="Key value map name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("--entry-name", required=True, help="KVM entry key.")
+@click.option("--entry-value", required=True, help="KVM entry value.")
 @common_auth_options
 @common_silent_options
 @common_verbose_options
@@ -113,10 +113,10 @@ def create_entry(**kwargs):
 
 
 @keyvaluemaps.command(help="Update a KVM entry.")
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("--entry-name", required=True)
-@click.option("--updated-value", required=True)
+@click.option("-n", "--name", required=True, help="Key value map name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("--entry-name", required=True, help="KVM entry key.")
+@click.option("--updated-value", required=True, help="New value.")
 @common_auth_options
 @common_silent_options
 @common_verbose_options
@@ -129,9 +129,9 @@ def update_entry(**kwargs):
 
 
 @keyvaluemaps.command(help="Delete a KVM entry.")
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("--entry-name", required=True)
+@click.option("-n", "--name", required=True, help="Key value map name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("--entry-name", required=True, help="KVM entry key.")
 @common_auth_options
 @common_silent_options
 @common_verbose_options
@@ -143,9 +143,9 @@ def delete_entry(**kwargs):
 
 
 @keyvaluemaps.command(help="Get a key value.")
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("--entry-name", required=True)
+@click.option("-n", "--name", required=True, help="Key value map name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("--entry-name", required=True, help="KVM entry key.")
 @common_auth_options
 @common_silent_options
 @common_verbose_options
@@ -157,10 +157,10 @@ def get_value(**kwargs):
 
 
 @keyvaluemaps.command(help="List keys in a KVM.")
-@click.option("-n", "--name", required=True)
-@click.option("-e", "--environment", required=True)
-@click.option("--startkey", default="", show_default=True)
-@click.option("--count", type=int, default=100, show_default=True)
+@click.option("-n", "--name", required=True, help="Key value map name.")
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("--startkey", default="", show_default=True, help="First key in the page of results.")
+@click.option("--count", type=int, default=100, show_default=True, help="Maximum results per page.")
 @common_auth_options
 @common_silent_options
 @common_verbose_options
@@ -177,13 +177,13 @@ def list_keys(**kwargs):
 # --------------------
 
 
-@keyvaluemaps.command(help="Push KVM (sync entries).")
+@keyvaluemaps.command(help="Sync a KVM from JSON. Remote entries absent from the file are deleted.")
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-e", "--environment", required=True)
-@click.option("-f", "--file", type=click.Path(exists=True), required=True)
-@click.option("--symmetric-key", default=APIGEE_CLI_SYMMETRIC_KEY)
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-f", "--file", type=click.Path(exists=True), required=True, help="Path to the input JSON file.")
+@click.option("--symmetric-key", default=APIGEE_CLI_SYMMETRIC_KEY, help="Passphrase for encrypted KVM values.")
 def push(**kwargs):
     _client(**kwargs).push(
       kwargs["environment"],
@@ -197,11 +197,11 @@ def push(**kwargs):
 # --------------------
 
 
-@keyvaluemaps.command(name="encrypt", help="Encrypt KVM file.")
+@keyvaluemaps.command(name="encrypt", help="Encrypt KVM values in place.")
 @common_silent_options
 @common_verbose_options
-@click.option("-f", "--file", type=click.Path(exists=True), required=True)
-@click.option("--symmetric-key", required=True)
+@click.option("-f", "--file", type=click.Path(exists=True), required=True, help="Path to the input JSON file.")
+@click.option("--symmetric-key", required=True, help="Passphrase for encrypted KVM values.")
 def encrypt_file(**kwargs):
     data = read_file(kwargs["file"], type="json")
 
@@ -217,11 +217,11 @@ def encrypt_file(**kwargs):
     return ""
 
 
-@keyvaluemaps.command(name="decrypt", help="Decrypt KVM file.")
+@keyvaluemaps.command(name="decrypt", help="Decrypt KVM values in place.")
 @common_silent_options
 @common_verbose_options
-@click.option("-f", "--file", type=click.Path(exists=True), required=True)
-@click.option("--symmetric-key", required=True)
+@click.option("-f", "--file", type=click.Path(exists=True), required=True, help="Path to the input JSON file.")
+@click.option("--symmetric-key", required=True, help="Passphrase for encrypted KVM values.")
 def decrypt_file(**kwargs):
     data = read_file(kwargs["file"], type="json")
 

@@ -21,7 +21,7 @@ from apigee import (
 )
 from apigee.cls import AliasedGroup
 from apigee.silent import common_silent_options
-from apigee.types import Struct
+from apigee.types import Authentication
 from apigee.utils import mkdir
 from apigee.verbose import common_verbose_options
 
@@ -58,32 +58,32 @@ def attach_is_token_option(func, profile):
     is_token = get_config_value(profile, "is_token")
     env = os.getenv("APIGEE_IS_TOKEN", "")
     default = is_token if is_token else env
-    return click.option("--token/--no-token", default=str(default).lower() in {"1", "true"}, show_default=True)(func)
+    return click.option("--token/--no-token", default=str(default).lower() in {"1", "true"}, show_default=True, help="Use OAuth token authentication.")(func)
 
 
 def attach_mfa_secret_option(func, profile):
     val = get_config_value(profile, "mfa_secret") or os.getenv("APIGEE_MFA_SECRET")
-    return click.option("-mfa", "--mfa-secret", default=val)(func)
+    return click.option("-mfa", "--mfa-secret", default=val, help="Secret for generating MFA codes.")(func)
 
 
 def attach_org_option(func, profile):
     val = get_config_value(profile, "org") or os.getenv("APIGEE_ORG")
-    return click.option("-o", "--org", default=val, required=(not val))(func)
+    return click.option("-o", "--org", default=val, required=(not val), help="Apigee organization.")(func)
 
 
 def attach_password_option(func, profile):
     val = get_config_value(profile, "password") or os.getenv("APIGEE_PASSWORD")
-    return click.option("-p", "--password", default=val, required=(not val))(func)
+    return click.option("-p", "--password", default=val, required=(not val), help="Apigee password.")(func)
 
 
 def attach_username_option(func, profile):
     val = get_config_value(profile, "username") or os.getenv("APIGEE_USERNAME")
-    return click.option("-u", "--username", default=val, required=(not val))(func)
+    return click.option("-u", "--username", default=val, required=(not val), help="Apigee account email.")(func)
 
 
 def attach_zonename_option(func, profile):
     val = get_config_value(profile, "zonename") or os.getenv("APIGEE_ZONENAME")
-    return click.option("-z", "--zonename", default=val)(func)
+    return click.option("-z", "--zonename", default=val, help="Identity zone for SSO.")(func)
 
 
 def common_auth_options(func):
@@ -102,16 +102,16 @@ def common_auth_options(func):
     ):
         func = attach(func, profile)
 
-    return click.option("-P", "--profile", default=profile, show_default=True)(func)
+    return click.option("-P", "--profile", default=profile, show_default=True, help="Credentials profile to use.")(func)
 
 
 # --------------------
-# auth struct
+# authentication
 # --------------------
 
 
 def generate_authentication(username=None, password=None, mfa_secret=None, token=None, zonename=None):
-    return Struct(username=username, password=password, mfa_secret=mfa_secret, token=token, zonename=zonename)
+    return Authentication(username=username, password=password, mfa_secret=mfa_secret, token=token, zonename=zonename)
 
 
 def generate_authentication_error_message(e):
@@ -294,21 +294,21 @@ def get_sso_temporary_authentication_code(url):
 # --------------------
 
 
-@click.command(cls=AliasedGroup)
+@click.command(cls=AliasedGroup, help="Manage Apigee authentication tokens.")
 def auth():
     pass
 
 
-@auth.command(name="get-access-token")
+@auth.command(name="get-access-token", help="Request an access token.")
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("--passcode")
+@click.option("--passcode", help="Temporary SSO authentication code.")
 def get_access_token_command(username, password, mfa_secret, token, zonename, org, profile, passcode, **_):
     console.echo(retrieve_access_token(generate_authentication(username, password, mfa_secret, token, zonename), passcode))
 
 
-@auth.command()
+@auth.command(help="Display the current token or encoded basic credentials.")
 @common_auth_options
 @common_verbose_options
 @common_silent_options
@@ -322,7 +322,7 @@ def view_access_token(username, password, mfa_secret, token, zonename, org, prof
         console.echo(base64.b64encode(f"{auth_obj.username}:{auth_obj.password}".encode()).decode())
 
 
-@auth.command()
+@auth.command(help="Remove cached access and refresh tokens.")
 @common_verbose_options
 @common_silent_options
 def clear(**_):

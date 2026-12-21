@@ -46,6 +46,7 @@ profile_data, config = _load_profile(profile_name)
   prompt="Apigee username (email)",
   default=profile_data["username"],
   show_default=True,
+  help="Apigee account email.",
 )
 @click.option(
   "-p",
@@ -54,6 +55,7 @@ profile_data, config = _load_profile(profile_name)
   default=lambda: HiddenSecret(profile_data["password"]),
   hide_input=True,
   show_default="hidden" if profile_data["password"] else "None",
+  help="Apigee password.",
 )
 @click.option(
   "-mfa",
@@ -62,6 +64,7 @@ profile_data, config = _load_profile(profile_name)
   default=lambda: HiddenSecret(profile_data["mfa_secret"]),
   hide_input=True,
   show_default="hidden" if profile_data["mfa_secret"] else "None",
+  help="Secret for generating MFA codes.",
 )
 @click.option(
   "-z",
@@ -69,12 +72,14 @@ profile_data, config = _load_profile(profile_name)
   prompt="Identity zone name",
   default=profile_data["zonename"],
   show_default=True,
+  help="Identity zone for SSO.",
 )
 @click.option(
   "--token/--no-token",
   default=is_truthy(profile_data["is_token"]),
   prompt="Use OAuth, no MFA (optional)?",
   show_default=True,
+  help="Use OAuth token authentication.",
 )
 @click.option(
   "-o",
@@ -82,18 +87,21 @@ profile_data, config = _load_profile(profile_name)
   prompt="Default Apigee organization",
   default=profile_data["org"],
   show_default=True,
+  help="Apigee organization.",
 )
 @click.option(
   "--prefix",
   prompt="Default team/resource prefix",
   default=profile_data["prefix"],
   show_default=True,
+  help="Default resource name prefix.",
 )
 @click.option(
   "-P",
   "--profile",
   default="default",
   show_default=True,
+  help="Credentials profile to use.",
 )
 def configure(username, password, mfa_secret, token, zonename, org, prefix, profile):
 

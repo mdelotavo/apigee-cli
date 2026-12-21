@@ -36,7 +36,7 @@ def list(username, password, mfa_secret, token, zonename, org, profile, prefix, 
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="Shared flow name.")
 def get(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).get(name).text)
 
@@ -45,7 +45,7 @@ def get(username, password, mfa_secret, token, zonename, org, profile, name, **_
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="Shared flow name.")
 def revisions(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).revisions(name).text)
 
@@ -54,7 +54,7 @@ def revisions(username, password, mfa_secret, token, zonename, org, profile, nam
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="Shared flow name.")
 def deployments(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).deployments(name).text)
 
@@ -64,12 +64,12 @@ def deployments(username, password, mfa_secret, token, zonename, org, profile, n
 # --------------------
 
 
-@sharedflows.command(name="import", help="Import a shared flow.")
+@sharedflows.command(name="import", help="Import a shared flow ZIP as a new revision.")
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-f", "--file", type=click.Path(exists=True, dir_okay=False), required=True)
-@click.option("-n", "--name", required=True)
+@click.option("-f", "--file", type=click.Path(exists=True, dir_okay=False), required=True, help="Shared flow bundle ZIP containing sharedflowbundle/.")
+@click.option("-n", "--name", required=True, help="Shared flow name.")
 def import_flow(username, password, mfa_secret, token, zonename, org, profile, file, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).import_flow(name, file).text)
 
@@ -78,9 +78,9 @@ def import_flow(username, password, mfa_secret, token, zonename, org, profile, f
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-r", "--revision-number", type=click.INT, required=True)
-@click.option("-O", "--output-file", default=None)
+@click.option("-n", "--name", required=True, help="Shared flow name.")
+@click.option("-r", "--revision-number", type=click.INT, required=True, help="Revision number.")
+@click.option("-O", "--output-file", default=None, help="Destination ZIP file.")
 def export(username, password, mfa_secret, token, zonename, org, profile, name, revision_number, output_file, **_):
     _client(username, password, mfa_secret, token, zonename, org).export(
       name,
@@ -94,18 +94,18 @@ def export(username, password, mfa_secret, token, zonename, org, profile, name, 
 # --------------------
 
 
-@sharedflows.command(help="Deploy a shared flow.")
+@sharedflows.command(help="Deploy an existing revision or import and deploy a shared flow ZIP. Supply exactly one of -r or -f.")
 @common_auth_options
 @common_prefix_options
 @common_silent_options
 @common_verbose_options
-@click.option("-e", "--environment", required=True)
-@click.option("-n", "--name", required=True)
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-n", "--name", required=True, help="Shared flow name.")
 @optgroup.group("Deployment options", cls=RequiredMutuallyExclusiveOptionGroup)
-@optgroup.option("-f", "--file", type=click.Path(exists=True, dir_okay=False))
-@optgroup.option("-r", "--revision-number", type=click.INT)
-@click.option("--override/--no-override", default=False)
-@click.option("--delay", type=click.INT, default=0)
+@optgroup.option("-f", "--file", type=click.Path(exists=True, dir_okay=False), help="Shared flow bundle ZIP containing sharedflowbundle/.")
+@optgroup.option("-r", "--revision-number", type=click.INT, help="Revision number.")
+@click.option("--override/--no-override", default=False, help="Replace the deployed revision.")
+@click.option("--delay", type=click.INT, default=0, help="Seconds to wait before retiring the previous revision.")
 def deploy(
   username,
   password,
@@ -131,9 +131,9 @@ def deploy(
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-e", "--environment", required=True)
-@click.option("-n", "--name", required=True)
-@click.option("-r", "--revision-number", type=click.INT, required=True)
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("-n", "--name", required=True, help="Shared flow name.")
+@click.option("-r", "--revision-number", type=click.INT, required=True, help="Revision number.")
 def undeploy(username, password, mfa_secret, token, zonename, org, profile, environment, name, revision_number, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).undeploy(environment, name, revision_number).text)
 
@@ -147,9 +147,9 @@ def undeploy(username, password, mfa_secret, token, zonename, org, profile, envi
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--save-last", type=click.INT, default=0)
-@click.option("--dry-run/--no-dry-run", default=False)
+@click.option("-n", "--name", required=True, help="Shared flow name.")
+@click.option("--save-last", type=click.INT, default=0, help="Keep this many newest undeployed revisions.")
+@click.option("--dry-run/--no-dry-run", default=False, help="List revisions without deleting them.")
 def clean(username, password, mfa_secret, token, zonename, org, profile, name, save_last, dry_run, **_):
     _client(username, password, mfa_secret, token, zonename, org).delete_undeployed(
       name,
@@ -167,7 +167,7 @@ def clean(username, password, mfa_secret, token, zonename, org, profile, name, s
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-e", "--environment", required=True)
-@click.option("--flow-hook", required=True)
+@click.option("-e", "--environment", required=True, help="Apigee environment.")
+@click.option("--flow-hook", required=True, help="Flow hook to inspect.")
 def flowhook(username, password, mfa_secret, token, zonename, org, profile, environment, flow_hook, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org).flowhook(environment, flow_hook).text)

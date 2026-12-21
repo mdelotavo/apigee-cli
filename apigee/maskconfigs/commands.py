@@ -20,8 +20,8 @@ def _client(username, password, mfa_secret, token, zonename, org, name=None):
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("-b", "--body", required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
+@click.option("-b", "--body", required=True, help="Request body as a JSON string.")
 def create_api(username, password, mfa_secret, token, zonename, org, profile, name, body, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).create(body).text)
 
@@ -30,8 +30,8 @@ def create_api(username, password, mfa_secret, token, zonename, org, profile, na
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--maskconfig-name", required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
+@click.option("--maskconfig-name", required=True, help="Mask configuration name.")
 def delete_api(username, password, mfa_secret, token, zonename, org, profile, name, maskconfig_name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).delete(maskconfig_name).text)
 
@@ -40,8 +40,8 @@ def delete_api(username, password, mfa_secret, token, zonename, org, profile, na
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
-@click.option("--maskconfig-name", required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
+@click.option("--maskconfig-name", required=True, help="Mask configuration name.")
 def get_api(username, password, mfa_secret, token, zonename, org, profile, name, maskconfig_name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).get(maskconfig_name).text)
 
@@ -50,7 +50,7 @@ def get_api(username, password, mfa_secret, token, zonename, org, profile, name,
 @common_auth_options
 @common_verbose_options
 @common_silent_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
 def list_api(username, password, mfa_secret, token, zonename, org, profile, name, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).list().text)
 
@@ -67,12 +67,13 @@ def list(username, password, mfa_secret, token, zonename, org, profile, **_):
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="API proxy name.")
 @click.option(
   "-f",
   "--file",
   type=click.Path(exists=True, dir_okay=False, file_okay=True),
   required=True,
+  help="Path to the input JSON file.",
 )
 def push(username, password, mfa_secret, token, zonename, org, profile, name, file, **_):
     _client(username, password, mfa_secret, token, zonename, org, name).push(file)

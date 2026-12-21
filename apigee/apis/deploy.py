@@ -31,6 +31,7 @@ from requests.exceptions import HTTPError
 
 from apigee import APIGEE_ADMIN_API_URL, auth, console
 from apigee.apis.apis import Apis
+from apigee.types import Authentication, Struct  # Keep the legacy Struct import available.
 
 ApigeeHost = APIGEE_ADMIN_API_URL
 UserPW = None
@@ -49,12 +50,6 @@ httpScheme = url[0]
 httpHost = url[1]
 
 body = None
-
-
-class Struct:
-
-    def __init__(self, **entries):
-        self.__dict__.update(entries)
 
 
 def httpCall(verb, uri, headers, body):
@@ -105,7 +100,7 @@ def getElementVal(n, name):
 # Return TRUE if any component of the file path contains a directory name that
 # starts with a "." like '.svn', but not '.' or '..'
 def pathContainsDot(p):
-    c = re.compile("\.\w+")
+    c = re.compile(r"\.\w+")
 
     for pc in p.split("/"):
         if c.match(pc) != None:
@@ -206,7 +201,7 @@ def deploy(args):
     ShouldOverride = args.seamless_deploy
     # GracePeriod = 15
     # AccessToken = mfa_with_pyotp.get_access_token(args)
-    Auth = Struct(
+    Auth = Authentication(
       username=args.username,
       password=args.password,
       mfa_secret=args.mfa_secret,

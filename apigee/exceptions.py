@@ -4,7 +4,7 @@ import logging
 import sys
 
 from apigee import console
-from apigee.utils import remove_if_large, touch
+from apigee.utils import RollingLogHandler
 
 
 class InvalidApisError(Exception):
@@ -17,11 +17,8 @@ class InvalidApisError(Exception):
 
 
 def configure_root_logger(log_file):
-    touch(log_file)
-    remove_if_large(log_file, size_kb=1000)
-
     logging.basicConfig(
-      filename=log_file,
+      handlers=[RollingLogHandler(log_file)],
       level=logging.WARNING,
       format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     )

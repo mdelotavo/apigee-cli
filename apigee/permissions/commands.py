@@ -48,8 +48,8 @@ def _client(username, password, mfa_secret, token, zonename, org, name):
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
-@click.option("-b", "--body", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
+@click.option("-b", "--body", required=True, help="Request body as a JSON string.")
 def create(username, password, mfa_secret, token, zonename, org, profile, name, body, **_):
     console.echo(_client(username, password, mfa_secret, token, zonename, org, name).create(body).text)
 
@@ -61,15 +61,16 @@ def create(username, password, mfa_secret, token, zonename, org, profile, name, 
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
 @click.option(
   "-f",
   "--file",
   type=click.Path(exists=True, dir_okay=False, file_okay=True),
   required=True,
+  help="Path to the input JSON file.",
 )
-@click.option("--placeholder-key", default=None)
-@click.option("--placeholder-value", default="", show_default=True)
+@click.option("--placeholder-key", default=None, help="Placeholder text in resource paths.")
+@click.option("--placeholder-value", default="", show_default=True, help="Replacement text.")
 def template(
   username,
   password,
@@ -96,18 +97,20 @@ def template(
 @common_auth_options
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name", required=True)
+@click.option("-n", "--name", required=True, help="Role name.")
 @click.option(
   "--format",
   default="table",
   type=click.Choice(["json", "table"], case_sensitive=False),
+  help="Output format.",
 )
-@click.option("--showindex/--no-showindex", default=False)
+@click.option("--showindex/--no-showindex", default=False, help="Show row numbers.")
 @click.option(
   "--tablefmt",
   type=click.Choice(TABLEFMT_CHOICES, case_sensitive=False),
   default="plain",
   show_default=True,
+  help="Table layout.",
 )
 def get(
   username,

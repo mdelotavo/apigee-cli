@@ -333,7 +333,7 @@ def plugins():
 @plugins.command(help="Edit the plugin source configuration.")
 @common_silent_options
 @common_verbose_options
-@click.option("-a/-A", "--apply-changes/--no-apply-changes", default=False)
+@click.option("-a/-A", "--apply-changes/--no-apply-changes", default=False, help="Synchronize plugins after editing.")
 def configure(silent, verbose, apply_changes):
     require_git()
     init()
@@ -347,7 +347,7 @@ def configure(silent, verbose, apply_changes):
         console.echo("\nRun `apigee plugins update` to apply changes.\n")
 
 
-@plugins.command(help="Add a plugin source.")
+@plugins.command(help="Add a Git repository URL as a plugin source.")
 @common_silent_options
 @common_verbose_options
 @click.argument("url")
@@ -380,7 +380,7 @@ def add(silent, verbose, url, key):
     console.echo(f'Added "{key}" -> {url}')
 
 
-@plugins.command(help="Remove a plugin source.")
+@plugins.command(help="Remove SOURCE by its configured key or Git URL.")
 @common_silent_options
 @common_verbose_options
 @click.argument("source")
@@ -413,7 +413,7 @@ def remove(silent, verbose, source):
 @plugins.command(help="Install, update, and synchronize plugins with the configured sources.")
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name")
+@click.option("-n", "--name", help="Plugin name.")
 def update(silent, verbose, name):
     require_git()
     clone()
@@ -431,10 +431,10 @@ def update(silent, verbose, name):
 @plugins.command(help="Show configured plugins or plugin information.")
 @common_silent_options
 @common_verbose_options
-@click.option("-n", "--name")
+@click.option("-n", "--name", help="Plugin name.")
 @optgroup.group("Filter options", cls=MutuallyExclusiveOptionGroup)
-@optgroup.option("--show-commit-only/--no-show-commit-only", default=False)
-@optgroup.option("--show-dependencies-only/--no-show-dependencies-only", default=False)
+@optgroup.option("--show-commit-only/--no-show-commit-only", default=False, help="Show only commit information.")
+@optgroup.option("--show-dependencies-only/--no-show-dependencies-only", default=False, help="Show only dependency information.")
 def show(silent, verbose, name, show_commit_only, show_dependencies_only):
     sources = read_config()
 
@@ -497,7 +497,7 @@ def prune(silent, verbose):
     prune_repos()
 
 
-@plugins.command(help="Create a new plugin project.")
+@plugins.command(help="Create a local plugin. NAME must be a Python identifier.")
 @common_silent_options
 @common_verbose_options
 @click.argument("name")
@@ -668,10 +668,8 @@ Next steps:
   • Add commands to:
       {module}.py
 
-  • To use this plugin locally:
-      Copy the plugin directory into another {CMD}
-      plugins directory:
-        ~/.{CMD}/plugins/
+  • To transfer this plugin, copy the entire "{name}" directory
+    into ~/.{CMD}/plugins/ on the destination system.
 
   • To distribute this plugin:
       1. Initialize a Git repository.

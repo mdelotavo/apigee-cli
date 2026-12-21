@@ -1,11 +1,11 @@
 import asyncio
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional, Set
 
 from tqdm import tqdm
 
-from apigee.types import Struct, empty_snapshot
+from apigee.types import Authentication, Snapshot
 from apigee.utils import resolve_dir
 
 _GLOBAL_SEMAPHORE: Optional[asyncio.Semaphore] = None
@@ -23,13 +23,13 @@ def set_global_semaphore(semaphore: asyncio.Semaphore):
 @dataclass
 class BackupConfig:
     api_choices: Set[str]
-    authentication: Struct
+    authentication: Authentication
     environments: List[str]
     org_name: str
     prefix: Optional[str]
     working_directory: str
 
-    snapshot_data: Struct = empty_snapshot()
+    snapshot_data: Snapshot = field(default_factory=Snapshot)
     progress_bar: Optional[tqdm] = None
     working_org_directory: Optional[Path] = None
 
