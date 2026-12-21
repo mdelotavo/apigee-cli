@@ -7,7 +7,7 @@ ROLES_PATH = "/v1/organizations/{org}/userroles"
 ROLE_PATH = "/v1/organizations/{org}/userroles/{role}"
 USERS_PATH = "{base}/users"
 PERMISSIONS_PATH = "{base}/permissions"
-RESOURCE_PERMISSIONS_PATH = "{base}/resourcepermissions"
+RESOURCE_PERMISSIONS_PATH = "{base}/permissions"
 
 
 class Userroles:
