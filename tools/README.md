@@ -1,5 +1,7 @@
 # Interactive Apigee Edge checks
 
+Prefer to run individual commands? See the [manual command reference](COMMANDS.md) for examples and their effects.
+
 Run from the checkout with your configured Apigee profile. The script uses
 the local CLI code. Choose a non-production organization and environment.
 
