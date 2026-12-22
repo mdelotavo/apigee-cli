@@ -67,10 +67,8 @@ class Sharedflows:
                 "action": "import",
                 "name": name,
               },
-              headers={
-                "Accept": "application/json",
-                "Content-Type": "multipart/form-data",
-              },
+              # Requests sets Content-Type with the boundary used to encode files.
+              headers={"Accept": "application/json"},
             )
 
     def export(self, name, rev, output=None, write=True):
