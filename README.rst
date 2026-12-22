@@ -63,6 +63,22 @@ Changelog
 - **CLI and documentation.** Clarified deployment inputs, plugin transfer
   instructions and command options. Added common management examples.
 
+**22 December 2026**
+
+- **Fix.** Fixed multipart ZIP uploads for ``sharedflows import`` and
+  ``sharedflows deploy -f`` by letting Requests set the multipart boundary.
+- **Plugins.** ``apigee plugins new NAME`` now offers ``default``, ``minimal``
+  and ``api`` templates via ``--template`` and prints examples tailored to
+  the generated plugin.
+- **Smoke testing.** Replaced ``tools/full_test.sh`` with ``tools/smoke.py``.
+  Select resources to download or opt into backups. The script is read-only
+  by default. With ``--writes`` and confirmation, it tests deployments,
+  pushes and revision cleanup on temporary copies, then attempts to remove them.
+- **Automated tests.** Added offline checks for shared flow uploads, write
+  isolation, interrupted operations and cleanup failures using mocked services.
+- **Documentation.** Updated the quickstart and plugin examples. Added
+  ``tools/COMMANDS.md`` with step-by-step manual tests for each resource type.
+
 -----------
 Deprecation
 -----------
