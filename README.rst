@@ -88,9 +88,14 @@ Changelog
 - **User role backups.** Asynchronous backups now use the same permissions
   array in ``resource_permissions.json`` and the same two-space indentation
   in ``users.json`` as synchronous backups.
+- **Keystore exports.** ``keystores export`` and ``keystores export-alias``
+  now send ``Accept: */*`` to avoid HTTP 406 errors when Edge returns
+  certificate data instead of JSON.
 - **Automated tests.** Added offline checks for overlapping pages, prefix
   filtering, stalled pagination and a KVM with 1,001 entries.
   A regression test compares both user role files byte for byte across modes.
+  Another checks that both exports accept any response format while
+  certificate metadata requests still ask for JSON.
 - **Documentation.** Added an Issues section with examples and workarounds
   for unused options, expanded list filtering and Edge response limits.
 
