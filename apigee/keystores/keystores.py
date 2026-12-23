@@ -54,6 +54,7 @@ class Keystores:
         return apigee.request.get(
           f"{APIGEE_ADMIN_API_URL}{CERT_PATH.format(base=self._base(env), cert=cert)}/export",
           self.auth,
+          headers={"Accept": "*/*"},
         )
 
     # aliases
@@ -75,4 +76,5 @@ class Keystores:
         return apigee.request.get(
           f"{APIGEE_ADMIN_API_URL}{ALIAS_PATH.format(base=self._base(env), alias=alias)}/certificate",
           self.auth,
+          headers={"Accept": "*/*"},
         )

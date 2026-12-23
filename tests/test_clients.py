@@ -13,6 +13,7 @@ from apigee.apis.serializer import ApisSerializer
 from apigee.auth import generate_authentication
 from apigee.developers.developers import Developers
 from apigee.deployments.serializer import DeploymentsSerializer
+from apigee.keystores.keystores import Keystores
 from apigee.keyvaluemaps.keyvaluemaps import Keyvaluemaps
 from apigee.permissions.serializer import PermissionsSerializer
 from apigee.sharedflows.serializer import SharedflowsSerializer
@@ -20,6 +21,18 @@ from apigee.types import Struct, empty_snapshot
 
 
 class RequestTests(unittest.TestCase):
+
+    @patch.dict(request.DEFAULT_HEADERS)
+    @patch("apigee.request.requests.request")
+    def test_keystore_exports_accept_certificate_responses(self, send):
+        client = Keystores(generate_authentication("user", "secret"), "org", "store")
+        for export in (client.export_cert, client.export_alias_cert):
+            with self.subTest(method=export.__name__):
+                export("test", "demo")
+                self.assertEqual(send.call_args.kwargs["headers"]["Accept"], "*/*")
+
+        client.get_cert("test", "demo")
+        self.assertEqual(send.call_args.kwargs["headers"]["Accept"], "application/json")
 
     def test_session_uses_configured_tls_setting(self):
         with auth._session() as session:
