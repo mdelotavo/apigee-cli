@@ -7,6 +7,7 @@ from apigee.keyvaluemaps.keyvaluemaps import Keyvaluemaps
 from apigee.utils import write_file
 
 from ..base import BaseBackup
+from ..pagination import PaginationError, complete_kvm
 from ..utils import run_blocking
 
 
@@ -59,17 +60,16 @@ class KeyValueMapsBackup(BaseBackup):
         try:
             client = Keyvaluemaps(self.config.authentication, self.config.org_name, kvm)
 
-            resp = await run_blocking(
-              client.get_keyvaluemap,
-              env,
-            )
+            content = await run_blocking(complete_kvm, client, env)
 
             path = self.full_path(f"keyvaluemaps/{env}/{kvm}.json")
 
-            await run_blocking(write_file, resp.text, path, 2)
+            await run_blocking(write_file, content, path, 2)
 
             self.progress("KeyValueMaps")
 
+        except PaginationError:
+            raise
         except HTTPError as e:
             if e.response.status_code != 404:
                 raise

@@ -11,6 +11,7 @@ from requests import HTTPError
 from apigee.auth import generate_authentication
 from apigee.backups.backups import Backups
 from apigee.backups.config import BackupConfig, get_global_semaphore, set_global_semaphore
+from apigee.backups.pagination import PaginationError, all_names, complete_kvm
 from apigee.backups.registry import RESOURCE_REGISTRY
 from apigee.backups.runner import BackupRunner
 from apigee.types import APIGEE_API_CHOICES, empty_snapshot
@@ -130,3 +131,71 @@ class BackupTests(unittest.TestCase):
                     asyncio.run(BackupRunner(self.config).run())
             self.assertIn("404", logs.output[0])
             self.assertEqual((self.config.working_org_directory / "caches/test/ok.json").read_text().strip(), "saved")
+
+    @patch("apigee.request.get")
+    def test_paged_backups_in_both_modes(self, get):
+        first = [f"a{i:03}" for i in range(100)]
+        entries = [{"name": f"k{i:04}", "value": str(i)} for i in range(1000)]
+
+        def response(url, *args, params=None, **kwargs):
+            if url.endswith(("/apiproducts", "/developers", "/apps")):
+                if url.endswith("/apps") and "/developers/zdev/" not in url:
+                    data = []
+                else:
+                    cursor = params["startKey"]
+                    last = "zdev" if url.endswith("/developers") else "zitem"
+                    data = first if not cursor else [cursor, last]
+            elif url.endswith("/keyvaluemaps"):
+                data = ["zmap"]
+            elif url.endswith("/keyvaluemaps/zmap"):
+                data = {"name": "zmap", "entry": entries, "encrypted": False}
+            elif url.endswith("/keys"):
+                names = [e["name"] for e in entries] + ["extra key"]
+                start = names.index(params["startkey"]) if params["startkey"] else 0
+                data = names[start:start + params["count"]]
+            elif url.endswith("/entries/extra%20key"):
+                data = {"name": "extra key", "value": "last"}
+            else:
+                data = {"name": url.split("/")[-1]}
+            result = Mock(text=json.dumps(data))
+            result.json.return_value = data
+            return result
+
+        get.side_effect = response
+        for mode in ("sync", "async"):
+            with self.subTest(mode=mode):
+                cfg = BackupConfig({"developers", "apps", "apiproducts", "keyvaluemaps"},
+                                   generate_authentication(), ["test"], mode, "z", self.config.working_directory)
+                if mode == "sync":
+                    Backups(cfg).run()
+                else:
+                    asyncio.run(BackupRunner(cfg).run())
+                self.assertEqual(cfg.snapshot_data.developers, ["zdev"])
+                self.assertEqual(cfg.snapshot_data.apiproducts, ["zitem"])
+                self.assertEqual(cfg.snapshot_data.apps, {"zdev": ["zitem"]})
+                self.assertTrue((cfg.working_org_directory / "apps/zdev/zitem.json").exists())
+                data = json.loads((cfg.working_org_directory / "keyvaluemaps/test/zmap.json").read_text())
+                self.assertEqual(len(data["entry"]), 1001)
+                self.assertEqual(data["entry"][-1]["value"], "last")
+                self.assertFalse(data["encrypted"])
+                self.assertTrue(all(c.kwargs["params"]["count"] == 100 for c in get.call_args_list
+                                    if c.args[0].endswith(("/apps", "/developers", "/apiproducts"))))
+
+    def test_exact_page_boundary_includes_last_name_only_once(self):
+        fetch = Mock(side_effect=[["a", "b"], ["b"]])
+        self.assertEqual(all_names(fetch, count=2), ["a", "b"])
+        fetch.assert_called_with(count=2, startkey="b")
+
+    def test_repeated_page_aborts_backup(self):
+        fetch = Mock(return_value=["a", "b"])
+        with self.assertRaisesRegex(PaginationError, "did not advance"):
+            all_names(fetch, count=2)
+        self.assertEqual(fetch.call_count, 2)
+
+    def test_failure_listing_large_map_keys_is_reported(self):
+        client = Mock()
+        client.get_keyvaluemap.return_value.text = json.dumps({"entry": [{"name": str(i)} for i in range(1000)]})
+        client.list_keys.side_effect = HTTPError()
+        with self.assertRaisesRegex(PaginationError, "Backup incomplete"):
+            complete_kvm(client, "test")
+        client.get_key.assert_not_called()

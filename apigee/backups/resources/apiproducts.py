@@ -7,6 +7,7 @@ from apigee.apiproducts.apiproducts import Apiproducts
 from apigee.utils import write_file
 
 from ..base import BaseBackup
+from ..pagination import all_names
 from ..utils import run_blocking
 
 
@@ -15,14 +16,7 @@ class ApiProductsBackup(BaseBackup):
     async def snapshot(self):
         client = Apiproducts(self.config.authentication, self.config.org_name, None)
 
-        return await run_blocking(
-          client.list_api_products,
-          self.config.prefix,
-          False,
-          1000,
-          "",
-          "dict",
-        )
+        return await run_blocking(all_names, client.list_api_products, prefix=self.config.prefix, format="dict")
 
     def save_snapshot(self, data):
         self.config.snapshot_data.apiproducts = data

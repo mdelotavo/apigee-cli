@@ -4,6 +4,7 @@ from pathlib import Path
 from requests.exceptions import HTTPError
 from tqdm import tqdm
 
+from .pagination import PaginationError
 from apigee import console
 from apigee.exceptions import log_and_echo_http_error
 
@@ -18,6 +19,8 @@ class BaseBackup(ABC):
             data = await self.snapshot()
             self.save_snapshot(data)
             await self.download()
+        except PaginationError:
+            raise
         except Exception as e:
             console.echo(f"[ERROR] {self.__class__.__name__}: {e}")
 

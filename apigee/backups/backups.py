@@ -22,6 +22,7 @@ from apigee.userroles.userroles import Userroles
 from apigee.utils import extract_zip, filter_empty, write_file
 
 from .config import BackupConfig
+from .pagination import PaginationError, all_names, complete_kvm
 
 
 class BaseBackup:
@@ -84,7 +85,8 @@ class ApisBackup(BaseBackup):
 class ApiProductsBackup(BaseBackup):
 
     def collect(self):
-        products = Apiproducts(self.cfg.authentication, self.cfg.org_name, None).list_api_products(prefix=self.cfg.prefix, format="dict")
+        client = Apiproducts(self.cfg.authentication, self.cfg.org_name, None)
+        products = all_names(client.list_api_products, prefix=self.cfg.prefix, format="dict")
         self.cfg.snapshot_data.apiproducts = products
         self.save(products, "snapshots/apiproducts/apiproducts.json")
 
@@ -103,8 +105,9 @@ class ApiProductsBackup(BaseBackup):
 class AppsBackup(BaseBackup):
 
     def collect(self):
-        developers = Developers(self.cfg.authentication, self.cfg.org_name, None).list(format="dict")
-        apps = Apps(self.cfg.authentication, self.cfg.org_name, None).list_all(developers, prefix=self.cfg.prefix, format="dict")
+        developers = all_names(Developers(self.cfg.authentication, self.cfg.org_name, None).list, format="dict")
+        client = Apps(self.cfg.authentication, self.cfg.org_name, None)
+        apps = {dev: all_names(client.list, dev, prefix=self.cfg.prefix, format="dict") for dev in developers}
         apps = filter_empty(apps)
         self.cfg.snapshot_data.apps = apps
         for app, details in apps.items():
@@ -147,7 +150,8 @@ class CachesBackup(BaseBackup):
 class DevelopersBackup(BaseBackup):
 
     def collect(self):
-        devs = Developers(self.cfg.authentication, self.cfg.org_name, None).list(prefix=self.cfg.prefix, format="dict")
+        client = Developers(self.cfg.authentication, self.cfg.org_name, None)
+        devs = all_names(client.list, prefix=self.cfg.prefix, format="dict")
         self.cfg.snapshot_data.developers = devs
         self.save(devs, "snapshots/developers/developers.json")
 
@@ -175,8 +179,10 @@ class KeyValueMapsBackup(BaseBackup):
         for env in self.cfg.environments:
             for kvm in self.cfg.snapshot_data.keyvaluemaps[env]:
                 try:
-                    content = Keyvaluemaps(self.cfg.authentication, self.cfg.org_name, kvm).get_keyvaluemap(env).text
+                    content = complete_kvm(Keyvaluemaps(self.cfg.authentication, self.cfg.org_name, kvm), env)
                     self.save(content, f"keyvaluemaps/{env}/{kvm}.json")
+                except PaginationError:
+                    raise
                 except HTTPError as e:
                     self.http_error(e, f" for KVM ({kvm})")
                 except Exception as e:

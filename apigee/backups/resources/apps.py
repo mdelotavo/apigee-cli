@@ -8,6 +8,7 @@ from apigee.developers.developers import Developers
 from apigee.utils import filter_empty, write_file
 
 from ..base import BaseBackup
+from ..pagination import all_names
 from ..utils import run_blocking
 
 
@@ -16,44 +17,15 @@ class AppsBackup(BaseBackup):
     async def snapshot(self):
         dev_client = Developers(self.config.authentication, self.config.org_name, None)
 
-        developers = await run_blocking(
-          dev_client.list,
-          None,
-          False,
-          1000,
-          "",
-          "dict",
-        )
-
+        developers = await run_blocking(all_names, dev_client.list, format="dict")
         apps_client = Apps(self.config.authentication, self.config.org_name, None)
 
-        apps = {}
-
         async def fetch(dev):
-            try:
-                result = await run_blocking(
-                  apps_client.list,
-                  dev,
-                  self.config.prefix,
-                  False,
-                  1000,
-                  "",
-                  "dict",
-                )
-                return dev, result
-            except Exception as e:
-                self.handle_error(e, dev)
-                return dev, []
+            names = await run_blocking(all_names, apps_client.list, dev, prefix=self.config.prefix, format="dict")
+            return dev, names
 
-        tasks = [asyncio.create_task(fetch(dev)) for dev in developers]
-        results = await asyncio.gather(*tasks)
-
-        for dev, dev_apps in results:
-            apps[dev] = dev_apps
-
-        apps = filter_empty(apps)
-
-        return apps
+        results = await asyncio.gather(*(fetch(dev) for dev in developers))
+        return filter_empty(dict(results))
 
     def save_snapshot(self, data):
         self.config.snapshot_data.apps = data
