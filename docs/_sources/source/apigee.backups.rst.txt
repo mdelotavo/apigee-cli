@@ -44,6 +44,14 @@ apigee.backups.config module
    :undoc-members:
    :show-inheritance:
 
+apigee.backups.pagination module
+--------------------------------
+
+.. automodule:: apigee.backups.pagination
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 apigee.backups.registry module
 ------------------------------
 

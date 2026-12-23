@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quickstart &mdash; Apigee CLI 0.58.0</title>
+  <title>Quickstart &mdash; Apigee CLI 0.59.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="_static/apigee.css?v=195583f1" />
@@ -16,7 +16,7 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=f1368b61"></script>
+        <script src="_static/documentation_options.js?v=80e3c138"></script>
         <script src="_static/doctools.js?v=9a2dae69"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -56,6 +56,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#deploy-a-proxy-or-shared-flow">Deploy a proxy or shared flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#clean-up-undeployed-revisions">Clean up undeployed revisions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#sync-environment-resources">Sync environment resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#back-up-resources">Back up resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#create-a-plugin">Create a plugin</a></li>
 </ul>
 </li>
@@ -121,7 +122,7 @@ apigee<span class="w"> </span>apis<span class="w"> </span>list<span class="w"> <
 </div>
 <p>For an existing SSO account, you can also supply settings through the
 environment. Saved profile values take precedence over these variables.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">APIGEE_USERNAME</span><span class="o">=</span><span class="s2">&quot;you`example.com&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">APIGEE_USERNAME</span><span class="o">=</span><span class="s2">&quot;you@example.com&quot;</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">APIGEE_PASSWORD</span><span class="o">=</span><span class="s2">&quot;none&quot;</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">APIGEE_ZONENAME</span><span class="o">=</span><span class="s2">&quot;your-zone&quot;</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">APIGEE_ORG</span><span class="o">=</span><span class="s2">&quot;your-org&quot;</span>
@@ -174,6 +175,23 @@ apigee<span class="w"> </span>targetservers<span class="w"> </span>push<span cla
 apigee<span class="w"> </span>caches<span class="w"> </span>push<span class="w"> </span>-e<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span>sessions.json
 </pre></div>
 </div>
+</section>
+<section id="back-up-resources">
+<h2>Back up resources<a class="headerlink" href="#back-up-resources" title="Link to this heading"></a></h2>
+<p>Omit <code class="docutils literal notranslate"><span class="pre">--apis</span></code> to back up all supported resource types. Use <code class="docutils literal notranslate"><span class="pre">--async</span></code>
+to run the same backup concurrently.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apigee<span class="w"> </span>backups<span class="w"> </span>take-snapshot<span class="w"> </span>--target-directory<span class="w"> </span>./snapshot<span class="w"> </span>-e<span class="w"> </span><span class="nb">test</span>
+apigee<span class="w"> </span>backups<span class="w"> </span>take-snapshot<span class="w"> </span>--target-directory<span class="w"> </span>./snapshot-async<span class="w"> </span>-e<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--async
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">test</span></code> option limits caches, KVMs and target servers to <code class="docutils literal notranslate"><span class="pre">test</span></code>.
+API proxies, products, developers, apps and user roles are organization-wide.
+Without <code class="docutils literal notranslate"><span class="pre">-e</span></code>, the CLI includes both <code class="docutils literal notranslate"><span class="pre">test</span></code> and <code class="docutils literal notranslate"><span class="pre">prod</span></code>. Keep snapshots
+private because they can contain app credentials.</p>
+<p>Both modes page through products, developers and developer apps. When a
+KVM reaches the Edge Public Cloud limit of 1,000 entries per response,
+the CLI lists keys and fetches missing entries individually. Verify the
+entry count before using a large map for a restore.</p>
 </section>
 <section id="create-a-plugin">
 <span id="id1"></span><h2>Create a plugin<a class="headerlink" href="#create-a-plugin" title="Link to this heading"></a></h2>

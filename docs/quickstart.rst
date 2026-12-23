@@ -39,7 +39,7 @@ environment. Saved profile values take precedence over these variables.
 
 .. code-block:: bash
 
-   export APIGEE_USERNAME="you`example.com"
+   export APIGEE_USERNAME="you@example.com"
    export APIGEE_PASSWORD="none"
    export APIGEE_ZONENAME="your-zone"
    export APIGEE_ORG="your-org"
@@ -106,6 +106,27 @@ updates that resource in the selected environment.
    apigee keyvaluemaps push -e test -f settings.json
    apigee targetservers push -e test -f backend.json
    apigee caches push -e test -f sessions.json
+
+Back up resources
+-----------------
+
+Omit ``--apis`` to back up all supported resource types. Use ``--async``
+to run the same backup concurrently.
+
+.. code-block:: bash
+
+   apigee backups take-snapshot --target-directory ./snapshot -e test
+   apigee backups take-snapshot --target-directory ./snapshot-async -e test --async
+
+The ``-e test`` option limits caches, KVMs and target servers to ``test``.
+API proxies, products, developers, apps and user roles are organization-wide.
+Without ``-e``, the CLI includes both ``test`` and ``prod``. Keep snapshots
+private because they can contain app credentials.
+
+Both modes page through products, developers and developer apps. When a
+KVM reaches the Edge Public Cloud limit of 1,000 entries per response,
+the CLI lists keys and fetches missing entries individually. Verify the
+entry count before using a large map for a restore.
 
 .. _create-a-plugin:
 

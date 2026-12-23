@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>apigee.backups package &mdash; Apigee CLI 0.58.0</title>
+  <title>apigee.backups package &mdash; Apigee CLI 0.59.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../_static/apigee.css?v=195583f1" />
@@ -16,7 +16,7 @@
   
         <script src="../_static/jquery.js?v=5d32c60e"></script>
         <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=f1368b61"></script>
+        <script src="../_static/documentation_options.js?v=80e3c138"></script>
         <script src="../_static/doctools.js?v=9a2dae69"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -493,6 +493,26 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="apigee.backups.config.set_global_semaphore">
 <span class="sig-prename descclassname"><span class="pre">apigee.backups.config.</span></span><span class="sig-name descname"><span class="pre">set_global_semaphore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">semaphore</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Semaphore</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#apigee.backups.config.set_global_semaphore" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-apigee.backups.pagination">
+<span id="apigee-backups-pagination-module"></span><h2>apigee.backups.pagination module<a class="headerlink" href="#module-apigee.backups.pagination" title="Link to this heading"></a></h2>
+<p>Read complete Edge inventories before applying local backup filters.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="apigee.backups.pagination.PaginationError">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apigee.backups.pagination.</span></span><span class="sig-name descname"><span class="pre">PaginationError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#apigee.backups.pagination.PaginationError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ClickException</span></code></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="apigee.backups.pagination.all_names">
+<span class="sig-prename descclassname"><span class="pre">apigee.backups.pagination.</span></span><span class="sig-name descname"><span class="pre">all_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fetch</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#apigee.backups.pagination.all_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="apigee.backups.pagination.complete_kvm">
+<span class="sig-prename descclassname"><span class="pre">apigee.backups.pagination.</span></span><span class="sig-name descname"><span class="pre">complete_kvm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#apigee.backups.pagination.complete_kvm" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </section>
