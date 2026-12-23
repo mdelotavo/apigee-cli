@@ -79,6 +79,17 @@ Changelog
 - **Documentation.** Updated the quickstart and plugin examples. Added
   ``tools/COMMANDS.md`` with step-by-step manual tests for each resource type.
 
+**23 December 2026**
+
+- **Backups.** Both synchronous and asynchronous backups now fetch all
+  pages of API products, developers and developer apps. For KVMs with
+  1,000 or more entries, backups list the keys and fetch any entries
+  missing from the initial response.
+- **Automated tests.** Added offline checks for overlapping pages, prefix
+  filtering, stalled pagination and a KVM with 1,001 entries.
+- **Documentation.** Added an Issues section with examples and workarounds
+  for unused options, expanded list filtering and Edge response limits.
+
 -----------
 Deprecation
 -----------
