@@ -287,48 +287,6 @@ As a workaround, you can disable SSL verification by setting the following envir
     export APIGEE_CLI_ENABLE_SSL_VERIFY=false
 
 
-.. -------------
-.. Running Tests
-.. -------------
-
-.. This project uses `unittest` for testing its codebase. In order to run the tests, you will need to install the `coverage.py` tool. You can install it using pip:
-
-.. .. code-block:: bash
-
-..    pip install coverage
-
-.. Once `coverage.py` is installed, you can run the tests using the `runtests` script:
-
-.. .. code-block:: bash
-
-..    ./runtests
-
-.. This script will run all the tests in the `tests` directory and generate a coverage report.
-
-.. ---------------
-.. Code Formatting
-.. ---------------
-
-.. You can use the following helper alias to format the codebase using ``yapf``:
-
-.. .. code-block:: bash
-
-..    alias fmt='python -m yapf -ir --style="{based_on_style: pep8, column_limit: 160, continuation_indent_width: 2, split_before_first_argument: false, split_arguments_when_comma_terminated: false, split_before_logical_operator: false, allow_split_before_dict_value: false, coalesce_brackets: true, dedent_closing_brackets: true, blank_lines_around_top_level_definition: 2}"'
-
-.. Then run:
-
-.. .. code-block:: bash
-
-..    fmt apigee/
-
-.. -------------------------------------
-.. Plugins (Remote Installation Example)
-.. -------------------------------------
-
-.. The following demonstrates how to install plugins from a remote repository (example plugins repo).
-
-.. You can configure plugin sources in three ways: a one-liner, manual config, or via the CLI.
-
 -------
 Plugins
 -------
