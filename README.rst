@@ -317,9 +317,9 @@ As a workaround, you can disable SSL verification by setting the following envir
 
 .. You can configure plugin sources in three ways: a one-liner, manual config, or via the CLI.
 
-------------------
-Plugins (Optional)
-------------------
+-------
+Plugins
+-------
 
 The plugin system was designed for clients in large organisations to extend ``apigeecli`` with custom workflows and easily distribute reusable tools across teams.
 
