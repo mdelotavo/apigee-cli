@@ -70,8 +70,10 @@ class RequestTests(unittest.TestCase):
 class SerializerTests(unittest.TestCase):
 
     def test_list_formats(self):
-        for resource in ("apis", "apiproducts", "apps", "developers", "caches", "keyvaluemaps", "targetservers",
-                         "keystores", "maskconfigs", "references", "sharedflows", "virtualhosts"):
+        for resource in (
+          "apis", "apiproducts", "apps", "developers", "caches", "keyvaluemaps", "targetservers", "keystores", "maskconfigs", "references", "sharedflows",
+          "virtualhosts"
+        ):
             with self.subTest(resource=resource):
                 module = import_module(f"apigee.{resource}.serializer")
                 serialize = getattr(module, resource.capitalize() + "Serializer").serialize_details
@@ -93,8 +95,7 @@ class SerializerTests(unittest.TestCase):
     def test_deployment_and_permission_tables(self):
         response = Mock(text="raw")
         permissions = [{"organization": "org", "path": "/apps", "permissions": ["get"]}]
-        response.json.return_value = {"environment": [{"name": "test", "revision": [{"name": "1", "state": "deployed"}]}],
-                                      "resourcePermission": permissions}
+        response.json.return_value = {"environment": [{"name": "test", "revision": [{"name": "1", "state": "deployed"}]}], "resourcePermission": permissions}
         for serializer, expected in [(DeploymentsSerializer, "deployed"), (PermissionsSerializer, "/apps")]:
             self.assertIn(expected, serializer.serialize_details(response, "table", showindex=True))
             self.assertEqual(serializer.serialize_details(response, "text"), "raw")
@@ -110,8 +111,13 @@ class AuthenticationTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.token = Path(temp.name) / "token"
-        paths = patch.multiple(auth, APIGEE_CLI_DIRECTORY=temp.name, APIGEE_CLI_ACCESS_TOKEN_FILE=self.token,
-                               APIGEE_CLI_REFRESH_TOKEN_FILE=self.token, APIGEE_CLI_IS_MACHINE_USER=False)
+        paths = patch.multiple(
+          auth,
+          APIGEE_CLI_DIRECTORY=temp.name,
+          APIGEE_CLI_ACCESS_TOKEN_FILE=self.token,
+          APIGEE_CLI_REFRESH_TOKEN_FILE=self.token,
+          APIGEE_CLI_IS_MACHINE_USER=False
+        )
         paths.start()
         self.addCleanup(paths.stop)
         self.user = generate_authentication("user", "password")

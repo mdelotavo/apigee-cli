@@ -27,7 +27,7 @@ class FileTests(unittest.TestCase):
         def label(path, prefix, suffix):
             return prefix + Path(path).name + suffix
 
-        self.assertEqual(for_each_file(self.root, label, "*.py", ("<",), {"suffix": ">"}), ["<one.py>"])
+        self.assertEqual(for_each_file(self.root, label, "*.py", ("<", ), {"suffix": ">"}), ["<one.py>"])
         self.assertEqual(for_each_file(self.root, label, "*.missing"), [])
 
     def test_exact_limit_preserves_file(self):

@@ -18,6 +18,7 @@ def response(data):
 
 
 class SmokeTests(unittest.TestCase):
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -99,6 +100,7 @@ class SmokeTests(unittest.TestCase):
 
     @patch("apigee.request.post")
     def test_shared_flow_upload_boundary_matches_body(self, post):
+
         def prepare(url, auth, **kwargs):
             upload = Request("POST", url, **kwargs).prepare()
             boundary = upload.headers["Content-Type"].split("boundary=")[1]
@@ -126,15 +128,13 @@ class SmokeTests(unittest.TestCase):
     @patch("builtins.input", return_value="company/test")
     @patch("apigee.request.request")
     def test_config_writes_only_use_owned_names_and_dummy_values(self, send, prompt):
-        original = {"name": "original", "entry": [{"name": "private", "value": "sensitive"}],
-                    "port": 443, "host": "live.example.org"}
+        original = {"name": "original", "entry": [{"name": "private", "value": "sensitive"}], "port": 443, "host": "live.example.org"}
         for group in smoke.CONFIGS:
             with self.subTest(group=group):
                 trial = smoke.Trial(self.session, group)
                 created = response(smoke.config_copy(group, original, trial.name))
                 send.reset_mock()
-                send.side_effect = [response(["original"]), HTTPError(response=Mock(status_code=404)),
-                                    created, created, created, created, created, created]
+                send.side_effect = [response(["original"]), HTTPError(response=Mock(status_code=404)), created, created, created, created, created, created]
                 trial.exercise(original)
                 calls = send.call_args_list
                 self.assertEqual(calls[2][1]["json"]["name"], trial.name)
@@ -169,10 +169,24 @@ class SmokeTests(unittest.TestCase):
         deployed = response({"environment": [{"name": "test", "revision": [{"name": "2"}]}]})
         both = response(["1", "2"])
         send.side_effect = [
-            response([]), HTTPError(response=Mock(status_code=404)), response({"revision": "1"}),
-            response(["1"]), response(["1"]), response({"revision": "2"}), response({}), deployed,
-            both, deployed, both, deployed, both, response({}), response(["2"]), response(["2"]),
-            response({}), response({}),
+          response([]),
+          HTTPError(response=Mock(status_code=404)),
+          response({"revision": "1"}),
+          response(["1"]),
+          response(["1"]),
+          response({"revision": "2"}),
+          response({}),
+          deployed,
+          both,
+          deployed,
+          both,
+          deployed,
+          both,
+          response({}),
+          response(["2"]),
+          response(["2"]),
+          response({}),
+          response({}),
         ]
         trial.exercise(self.bundle("sharedflows"))
         self.assertFalse(self.session.failures)
@@ -187,14 +201,29 @@ class SmokeTests(unittest.TestCase):
         deployed = response({"environment": [{"name": "test", "revision": [{"name": "2"}]}]})
         both = response(["1", "2"])
         send.side_effect = [
-            response(["secure"]), response(["original"]), HTTPError(response=Mock(status_code=404)),
-            response(["1"]), both, deployed, both, deployed, both, response({}),
-            response(["2"]), response(["2"]), response({}), response({}),
+          response(["secure"]),
+          response(["original"]),
+          HTTPError(response=Mock(status_code=404)),
+          response(["1"]),
+          both,
+          deployed,
+          both,
+          deployed,
+          both,
+          response({}),
+          response(["2"]),
+          response(["2"]),
+          response({}),
+          response({}),
         ]
         status = io.BytesIO(b'<Environment name="test"><Revision name="2"><State>deployed</State></Revision></Environment>')
         status.status = 200
-        http.side_effect = [Mock(status=201, read=lambda: b'{"revision":"1"}'), Mock(status=404),
-                            Mock(status=201, read=lambda: b'{"revision":"2"}'), Mock(status=200), status]
+        http.side_effect = [
+          Mock(status=201, read=lambda: b'{"revision":"1"}'),
+          Mock(status=404),
+          Mock(status=201, read=lambda: b'{"revision":"2"}'),
+          Mock(status=200), status
+        ]
         trial.exercise(self.bundle("apis"))
         self.assertFalse(self.session.failures)
         for call in http.call_args_list:
@@ -209,8 +238,7 @@ class SmokeTests(unittest.TestCase):
     def test_cleanup_failure_is_recorded(self, send, prompt):
         trial = smoke.Trial(self.session, "targetservers")
         result = response({"name": trial.name})
-        send.side_effect = [response([]), HTTPError(response=Mock(status_code=404)), result, result, result, result,
-                            HTTPError(response=Mock(status_code=403))]
+        send.side_effect = [response([]), HTTPError(response=Mock(status_code=404)), result, result, result, result, HTTPError(response=Mock(status_code=403))]
         trial.exercise({"port": 443})
         self.assertIn(trial.name, self.session.failures[0])
         self.assertIn("cleanup failed", (self.root / "resources.log").read_text())
@@ -229,6 +257,6 @@ class SmokeTests(unittest.TestCase):
     def test_backup_scope(self, snapshot, confirm, prompt):
         self.session.backup()
         options = snapshot.call_args[1]
-        self.assertEqual(options["environments"], ("test",))
+        self.assertEqual(options["environments"], ("test", ))
         self.assertEqual(set(options["apis"]), set(sorted(smoke.APIGEE_API_CHOICES)[:2]))
         self.assertEqual(options["org"], "company")

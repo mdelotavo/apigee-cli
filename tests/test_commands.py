@@ -89,8 +89,10 @@ class CommandTests(unittest.TestCase):
     @patch("apigee.request.get")
     def test_resource_listing_routes(self, get):
         get.return_value.json.return_value = ["demo"]
-        for group in [main.apis, main.apiproducts, main.sharedflows, main.developers, main.userroles,
-                      main.caches, main.keyvaluemaps, main.targetservers, main.keystores, main.references, main.virtualhosts]:
+        for group in [
+          main.apis, main.apiproducts, main.sharedflows, main.developers, main.userroles, main.caches, main.keyvaluemaps, main.targetservers, main.keystores,
+          main.references, main.virtualhosts
+        ]:
             with self.subTest(resource=group.name):
                 scoped = group in [main.caches, main.keyvaluemaps, main.targetservers, main.keystores, main.references, main.virtualhosts]
                 args = ["list"] + self.credentials + (["-e", "test"] if scoped else [])
@@ -104,25 +106,31 @@ class CommandTests(unittest.TestCase):
     def test_management_commands_use_expected_http_methods(self, send):
         # Exercise the real Click callbacks and clients up to the transport boundary.
         routes = {
-            main.apiproducts: "post:create delete:delete get:get put:update",
-            main.apis: "delete:delete-revision post:deploy-revision delete:delete get:get get:list-revisions delete:undeploy-revision post:force-undeploy-revision",
-            main.apps: ("post:create delete:delete post,delete,get:create-empty get:get get:list-org-apps get:get-org-app get:list "
-                        "delete:delete-creds post:approve-creds post:revoke-creds post:create-creds"),
-            main.caches: "post:clear post:clear-entry post:create get:get put:update delete:delete",
-            main.deployments: "get:get get:get-shared-flow",
-            main.developers: ("post:create delete:delete get:get get:get-by-app post:set-status put:update "
-                              "post:update-attr delete:delete-attr get:get-attrs post:update-all-attrs"),
-            main.keystores: "get:get get:list-certs get:get-cert get:list-aliases get:get-alias get:export get:export-alias",
-            main.keyvaluemaps: "post:create delete:delete get:get post:update post:create-entry post:update-entry delete:delete-entry get:list-keys get:get-value",
-            main.maskconfigs: "post:create-api delete:delete-api get:get-api get:list-api get:list",
-            main.permissions: "post:create get:get",
-            main.references: "get:get",
-            main.sharedflows: "get:get get:revisions get:deployments delete:undeploy get:flowhook",
-            main.targetservers: "post:create delete:delete get:get put:update",
-            main.userroles: ("post:create delete:delete get:get post:add-user delete:remove-user get:get-users "
-                             "get:verify-membership get:get-permissions get:list-permissions delete:delete-permission "
-                             "delete:delete-resource get:verify-permission"),
-            main.virtualhosts: "get:get",
+          main.apiproducts: "post:create delete:delete get:get put:update",
+          main.apis: "delete:delete-revision post:deploy-revision delete:delete get:get get:list-revisions delete:undeploy-revision post:force-undeploy-revision",
+          main.apps: (
+            "post:create delete:delete post,delete,get:create-empty get:get get:list-org-apps get:get-org-app get:list "
+            "delete:delete-creds post:approve-creds post:revoke-creds post:create-creds"
+          ),
+          main.caches: "post:clear post:clear-entry post:create get:get put:update delete:delete",
+          main.deployments: "get:get get:get-shared-flow",
+          main.developers: (
+            "post:create delete:delete get:get get:get-by-app post:set-status put:update "
+            "post:update-attr delete:delete-attr get:get-attrs post:update-all-attrs"
+          ),
+          main.keystores: "get:get get:list-certs get:get-cert get:list-aliases get:get-alias get:export get:export-alias",
+          main.keyvaluemaps: "post:create delete:delete get:get post:update post:create-entry post:update-entry delete:delete-entry get:list-keys get:get-value",
+          main.maskconfigs: "post:create-api delete:delete-api get:get-api get:list-api get:list",
+          main.permissions: "post:create get:get",
+          main.references: "get:get",
+          main.sharedflows: "get:get get:revisions get:deployments delete:undeploy get:flowhook",
+          main.targetservers: "post:create delete:delete get:get put:update",
+          main.userroles: (
+            "post:create delete:delete get:get post:add-user delete:remove-user get:get-users "
+            "get:verify-membership get:get-permissions get:list-permissions delete:delete-permission "
+            "delete:delete-resource get:verify-permission"
+          ),
+          main.virtualhosts: "get:get",
         }
         send.return_value.json.return_value = {"credentials": [{"consumerKey": "key"}]}
         for group, cases in routes.items():
@@ -180,8 +188,10 @@ class CommandTests(unittest.TestCase):
         bundle = io.BytesIO()
         with zipfile.ZipFile(bundle, "w") as archive:
             for index in range(2):
-                archive.writestr(f"apiproxy/{index}.xml", '<KeyValueMapOperations mapIdentifier="map">'
-                                 '<Server name="host"/><CacheResource>cache</CacheResource></KeyValueMapOperations>')
+                archive.writestr(
+                  f"apiproxy/{index}.xml", '<KeyValueMapOperations mapIdentifier="map">'
+                  '<Server name="host"/><CacheResource>cache</CacheResource></KeyValueMapOperations>'
+                )
         get.return_value.content = bundle.getvalue()
         get.return_value.text = '{"name":"demo"}'
         args = ["pull", "-n", "demo", "-e", "test", "-r", "1"] + self.credentials
@@ -196,10 +206,26 @@ class CommandTests(unittest.TestCase):
     @patch("apigee.request.delete")
     @patch("apigee.request.get")
     def test_clean_protects_deployed_and_newest_undeployed_revisions(self, get, delete):
-        deployments = {"environment": [
-            {"name": "test", "revision": [{"name": "2"}, {"name": "3"}]},
-            {"name": "prod", "revision": [{"name": 4}, {"name": "2"}]},
-        ]}
+        deployments = {
+          "environment": [
+            {
+              "name": "test",
+              "revision": [{
+                "name": "2"
+              }, {
+                "name": "3"
+              }]
+            },
+            {
+              "name": "prod",
+              "revision": [{
+                "name": 4
+              }, {
+                "name": "2"
+              }]
+            },
+          ]
+        }
         get.return_value.json.side_effect = [deployments, ["10", 2, "1", "4", "3", "5"]] * 2
         args = ["clean", "-n", "orders", "--save-last", "1"] + self.credentials
         preview = self.runner.invoke(main.apis, args + ["--dry-run"])
@@ -221,8 +247,8 @@ class CommandTests(unittest.TestCase):
 
     @patch("apigee.request.request")
     def test_push_creates_only_for_missing_resources(self, send):
-        cases = [(main.apiproducts, []), (main.caches, ["-e", "test"]), (main.targetservers, ["-e", "test"]),
-                 (main.maskconfigs, ["-n", "orders"]), (main.keyvaluemaps, ["-e", "test"])]
+        cases = [(main.apiproducts, []), (main.caches, ["-e", "test"]), (main.targetservers, ["-e", "test"]), (main.maskconfigs, ["-n", "orders"]),
+                 (main.keyvaluemaps, ["-e", "test"])]
         with self.runner.isolated_filesystem():
             Path("input.json").write_text('{"name":"demo","entry":[]}')
             for group, extra in cases:
@@ -257,9 +283,17 @@ class CommandTests(unittest.TestCase):
     @patch("apigee.request.request")
     def test_app_restore_replaces_initial_key_and_adds_products(self, send):
         with self.runner.isolated_filesystem():
-            data = {"name": "demo", "developerId": "owner", "credentials": [
-                {"consumerKey": "saved", "consumerSecret": "secret", "apiProducts": [{"apiproduct": "orders"}]}
-            ]}
+            data = {
+              "name": "demo",
+              "developerId": "owner",
+              "credentials": [{
+                "consumerKey": "saved",
+                "consumerSecret": "secret",
+                "apiProducts": [{
+                  "apiproduct": "orders"
+                }]
+              }]
+            }
             Path("app.json").write_text(json.dumps(data))
             send.return_value.json.return_value = {"credentials": [{"consumerKey": "initial"}], "consumerKey": "saved"}
             result = self.runner.invoke(main.apps, ["restore", "-f", "app.json"] + self.credentials)
@@ -282,8 +316,7 @@ class CommandTests(unittest.TestCase):
     @patch("apigee.request.delete")
     @patch("apigee.request.get")
     def test_shared_flow_cleanup(self, get, delete):
-        get.return_value.json.side_effect = [{"environment": [{"name": "test", "revision": [{"name": "2"}]}]},
-                                             ["1", "2", "3"]] * 2
+        get.return_value.json.side_effect = [{"environment": [{"name": "test", "revision": [{"name": "2"}]}]}, ["1", "2", "3"]] * 2
         args = ["clean", "-n", "audit", "--save-last", "1"] + self.credentials
         self.assertEqual(self.runner.invoke(main.sharedflows, args + ["--dry-run"]).exit_code, 0)
         delete.assert_not_called()
@@ -300,8 +333,10 @@ class CommandTests(unittest.TestCase):
             for rev, expected in [(2, 0), (1, 1)]:
                 imported = io.BytesIO(b'{"revision":"2"}')
                 imported.status = 201
-                deployed = io.BytesIO(f'<Environment name="test"><Revision name="{rev}"><State>deployed</State>'
-                                      '<BasePath>/</BasePath></Revision></Environment>'.encode())
+                deployed = io.BytesIO(
+                  f'<Environment name="test"><Revision name="{rev}"><State>deployed</State>'
+                  '<BasePath>/</BasePath></Revision></Environment>'.encode()
+                )
                 deployed.status = 200
                 connection.return_value.getresponse.side_effect = [imported, Mock(status=200), deployed]
                 result = self.runner.invoke(main.apis, args)
@@ -311,6 +346,7 @@ class CommandTests(unittest.TestCase):
     @patch("apigee.backups.commands.Backups")
     @patch("apigee.backups.commands.BackupRunner")
     def test_backup_dispatch(self, asynchronous, synchronous):
+
         async def run():
             return None
 

@@ -23,8 +23,7 @@ class BackupTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.addCleanup(set_global_semaphore, get_global_semaphore())
-        self.config = BackupConfig({"apis"}, generate_authentication(), ["test"], "org", None, temp.name,
-                                   snapshot_data=empty_snapshot())
+        self.config = BackupConfig({"apis"}, generate_authentication(), ["test"], "org", None, temp.name, snapshot_data=empty_snapshot())
 
     def test_each_resource_persists_its_snapshot(self):
         self.assertEqual(set(RESOURCE_REGISTRY), APIGEE_API_CHOICES)
@@ -65,6 +64,7 @@ class BackupTests(unittest.TestCase):
         self.assertEqual(self.config.snapshot_data.caches, {"test": []})
 
     def test_default_snapshots_are_independent(self):
+
         def config():
             return BackupConfig(set(), generate_authentication(), [], "org", None, self.config.working_directory)
 
@@ -91,8 +91,7 @@ class BackupTests(unittest.TestCase):
         get.side_effect = response
         for mode in ["sync", "async"]:
             with self.subTest(mode=mode):
-                cfg = BackupConfig(APIGEE_API_CHOICES, generate_authentication(), ["test"], mode, None,
-                                   self.config.working_directory)
+                cfg = BackupConfig(APIGEE_API_CHOICES, generate_authentication(), ["test"], mode, None, self.config.working_directory)
                 if mode == "sync":
                     Backups(cfg).run()
                     self.assertEqual(cfg.snapshot_size, 8)
@@ -164,8 +163,8 @@ class BackupTests(unittest.TestCase):
         get.side_effect = response
         for mode in ("sync", "async"):
             with self.subTest(mode=mode):
-                cfg = BackupConfig({"developers", "apps", "apiproducts", "keyvaluemaps"},
-                                   generate_authentication(), ["test"], mode, "z", self.config.working_directory)
+                cfg = BackupConfig({"developers", "apps", "apiproducts", "keyvaluemaps"}, generate_authentication(), ["test"], mode, "z",
+                                   self.config.working_directory)
                 if mode == "sync":
                     Backups(cfg).run()
                 else:
@@ -178,8 +177,9 @@ class BackupTests(unittest.TestCase):
                 self.assertEqual(len(data["entry"]), 1001)
                 self.assertEqual(data["entry"][-1]["value"], "last")
                 self.assertFalse(data["encrypted"])
-                self.assertTrue(all(c.kwargs["params"]["count"] == 100 for c in get.call_args_list
-                                    if c.args[0].endswith(("/apps", "/developers", "/apiproducts"))))
+                self.assertTrue(
+                  all(c.kwargs["params"]["count"] == 100 for c in get.call_args_list if c.args[0].endswith(("/apps", "/developers", "/apiproducts")))
+                )
 
     def test_exact_page_boundary_includes_last_name_only_once(self):
         fetch = Mock(side_effect=[["a", "b"], ["b"]])

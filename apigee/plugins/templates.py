@@ -3,7 +3,6 @@ import uuid
 
 from apigee import APIGEE_CLI_PLUGIN_INFO_FILE
 
-
 DEFAULT = '''@plugin.command()
 @click.argument(
     "message",
@@ -112,9 +111,9 @@ def fetch(url):
 '''
 
 TEMPLATES = {
-    "default": (DEFAULT, 'hello "Hello, World!" --format json', []),
-    "minimal": (MINIMAL, "greet Ada", []),
-    "api": (API, "fetch https://api.github.com/repos/python/cpython", ["requests>=2.32.5"]),
+  "default": (DEFAULT, 'hello "Hello, World!" --format json', []),
+  "minimal": (MINIMAL, "greet Ada", []),
+  "api": (API, "fetch https://api.github.com/repos/python/cpython", ["requests>=2.32.5"]),
 }
 
 
@@ -124,10 +123,10 @@ def create_plugin(root, name, template, requires_format):
     requirements = ["click>=8.1.3", "click-aliases>=1.0.1", "click-option-group>=0.5.5", "GitPython>=3.1.30"]
     requirements.extend(extra_requirements)
     info = {
-        "Homepage": "",
-        "Requires": requirements if requires_format == "array" else " ".join(requirements),
-        "Maintainer": "",
-        "Description-en": "",
+      "Homepage": "",
+      "Requires": requirements if requires_format == "array" else " ".join(requirements),
+      "Maintainer": "",
+      "Description-en": "",
     }
     source = f'''import click
 

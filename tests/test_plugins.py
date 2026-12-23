@@ -18,9 +18,9 @@ class PluginTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        paths = patch.multiple(commands, PLUGINS_DIR=self.root,
-                               APIGEE_CLI_PLUGINS_CONFIG_FILE=self.root / "config",
-                               APIGEE_CLI_PLUGINS_INIT_FILE=self.root / "__init__.py")
+        paths = patch.multiple(
+          commands, PLUGINS_DIR=self.root, APIGEE_CLI_PLUGINS_CONFIG_FILE=self.root / "config", APIGEE_CLI_PLUGINS_INIT_FILE=self.root / "__init__.py"
+        )
         paths.start()
         self.addCleanup(paths.stop)
         self.runner = CliRunner()
@@ -112,8 +112,7 @@ class PluginTests(unittest.TestCase):
 
     def test_show_local_plugin_and_missing_plugin(self):
         self.runner.invoke(commands.plugins, ["new", "sample"])
-        for args, expected in [([], "sample"), (["-n", "sample"], "Requires"),
-                               (["-n", "sample", "--show-dependencies-only"], "click"),
+        for args, expected in [([], "sample"), (["-n", "sample"], "Requires"), (["-n", "sample", "--show-dependencies-only"], "click"),
                                (["-n", "absent"], "not found")]:
             result = self.runner.invoke(commands.plugins, ["show"] + args)
             self.assertEqual(result.exit_code, 0, result.exception)
