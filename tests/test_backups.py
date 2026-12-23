@@ -199,3 +199,27 @@ class BackupTests(unittest.TestCase):
         with self.assertRaisesRegex(PaginationError, "Backup incomplete"):
             complete_kvm(client, "test")
         client.get_key.assert_not_called()
+
+    @patch("apigee.request.get")
+    def test_async_user_role_files_match_sync_bytes(self, get):
+        def response(url, *args, **kwargs):
+            data = {
+              "userroles": ["reader"],
+              "users": ["alice@example.org", "bob@example.org"],
+              "permissions": {"resourcePermission": [{"path": "/apis", "permissions": ["put", "get"]}]},
+            }
+            result = Mock()
+            result.json.return_value = data[url.rsplit("/", 1)[-1]]
+            return result
+
+        get.side_effect = response
+        self.config.api_choices = {"userroles"}
+        Backups(self.config).run()
+        sync = self.config.working_org_directory
+        self.config.working_org_directory = sync / "async"
+        asyncio.run(BackupRunner(self.config).run())
+
+        for filename in ("users.json", "resource_permissions.json"):
+            with self.subTest(filename=filename):
+                path = f"userroles/reader/{filename}"
+                self.assertEqual((sync / path).read_bytes(), (self.config.working_org_directory / path).read_bytes())

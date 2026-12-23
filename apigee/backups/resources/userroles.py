@@ -1,5 +1,4 @@
 import asyncio
-import json
 
 from requests.exceptions import HTTPError
 
@@ -50,7 +49,7 @@ class UserRolesBackup(BaseBackup):
 
             users_resp = await run_blocking(client.list_users)
             users_path = self.full_path(f"userroles/{role_name}/users.json")
-            await run_blocking(write_file, users_resp.json(), users_path, 2)
+            await run_blocking(write_file, users_resp.json(), users_path, indentation=2)
 
         except HTTPError as e:
             if e.response.status_code == 404:
@@ -61,19 +60,12 @@ class UserRolesBackup(BaseBackup):
         try:
             perms_client = Permissions(self.config.authentication, self.config.org_name, role_name)
 
-            perms_resp = await run_blocking(perms_client.get)
-            perms = perms_resp.json()
-
+            perms = await run_blocking(perms_client.get, formatted=True, format="json")
             perms = Userroles.sort_resource_permissions(perms)
 
             perms_path = self.full_path(f"userroles/{role_name}/resource_permissions.json")
 
-            await run_blocking(
-              write_file,
-              json.dumps(perms, indent=2),
-              perms_path,
-              2,
-            )
+            await run_blocking(write_file, perms, perms_path, indentation=2)
 
         except HTTPError as e:
             if e.response.status_code == 404:
