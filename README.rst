@@ -209,6 +209,9 @@ Run the following command to get a list of API proxies in your ``default`` Apige
 Management examples
 ^^^^^^^^^^^^^^^^^^^
 
+See the `full command reference`_ for commands grouped by resource, with
+step-by-step examples and labels showing which commands change or delete data.
+
 These examples use your configured organization and the ``test`` environment.
 Replace the sample names and revision numbers before running them. Deployment
 can replace other revisions in the selected environment.
@@ -562,7 +565,10 @@ To send ``demo_test`` exactly, use ``--consumer-key demo_test`` alone.
 Getting Help
 ------------
 
+* `Full command reference`_
 * `Apigee Product Documentation`_
+
+.. _Full command reference: https://github.com/mdelotavo/apigee-cli/blob/master/tools/COMMANDS.md
 
 ----------
 More Links
