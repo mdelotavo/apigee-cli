@@ -257,8 +257,6 @@ If you encounter SSL errors such as:
 
     requests.adapters.SSLError
 
-This may be caused by corporate security proxies.
-
 As a workaround, you can disable SSL verification by setting the following environment variable.
 
 ::
@@ -446,6 +444,82 @@ To use a plugin on another system, copy its entire directory into
 Edit the generated source code::
 
    vim ~/.apigee/plugins/test/plugin_*.py
+
+------
+Issues
+------
+
+**Required but unused names**
+
+The following commands require ``-n`` (``--name``) but take the resource name
+from the JSON supplied to ``-b`` (``--body``):
+
+* ``apigee apiproducts create``
+* ``apigee apps create``
+* ``apigee keyvaluemaps create``
+* ``apigee targetservers create``
+
+The CLI does not compare the two names. For example, this command requests
+creation of ``orders-v2`` even though ``-n`` says ``orders-v1``::
+
+   apigee targetservers create -e test -n orders-v1 \
+     -b '{"name":"orders-v2","host":"orders.example.org","port":443,"isEnabled":false}'
+
+Set both names to the same value. If you already have a JSON file, you can
+use ``jq`` to read the name from it::
+
+   apigee targetservers create -e test -n "$(jq -r .name server.json)" -b "$(cat server.json)"
+
+For ``apigee caches create``, the CLI sends ``-n`` as a query parameter.
+
+**Apps list silently ignores pagination with** ``--expand``
+
+Suppose a developer has three apps in order: ``billing``, ``orders`` and
+``shipping``. You want details for just ``orders`` and ``shipping``::
+
+   apigee apps list --developer dev@example.org --expand --count 2 --startkey orders
+
+Edge does not support pagination with expanded details. The CLI accepts
+``--count`` and ``--startkey`` but silently ignores both, so you can get
+all three apps, including ``billing``. A script that changes ``--startkey``
+to fetch the next page can keep processing the same apps and miss others.
+
+**Limit on Edge Public Cloud.** The
+`developer apps API <https://apidocs.apigee.com/docs/developer-apps/1/routes/organizations/%7Borg_name%7D/developers/%7Bdeveloper_email%7D/apps/get>`_
+documents a maximum of 100 apps per request, with no stated exception for
+``--expand``. If a developer has 150 apps, an expanded list could omit 50.
+For a complete inventory, page through app names without ``--expand`` using
+``--count 100`` and ``--startkey``, then run ``apps get`` for each unique name.
+
+To retrieve just the two names, omit ``--expand``::
+
+   apigee apps list --developer dev@example.org --count 2 --startkey orders
+
+For details, run ``apigee apps get --developer dev@example.org -n orders``
+and repeat for ``shipping``.
+
+**Prefix filtering with expanded results**
+
+On ``apiproducts list``, ``apps list`` and ``developers list``, the prefix
+filter checks the top-level JSON keys when results are expanded. For example,
+this can return ``[]`` even if the page contains a product named ``orders-v1``,
+because the filter checks the key ``apiProduct``::
+
+   apigee apiproducts list --expand --prefix orders-
+
+Clear any profile prefix and use ``jq`` to filter the records on that page::
+
+   apigee apiproducts list --expand --prefix "" | jq '.apiProduct[] | select(.name | startswith("orders-"))'
+
+**Consumer key suffixes and delimiters**
+
+For ``apigee apps create-creds``, these example options use a fictional key::
+
+   --consumer-key demo --key-suffix test --key-delimiter _
+
+The CLI sends ``demo-test``. It ignores the requested underscore and always
+uses a hyphen. It also appends the suffix to explicitly supplied keys.
+To send ``demo_test`` exactly, use ``--consumer-key demo_test`` alone.
 
 ------------
 Getting Help
