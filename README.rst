@@ -498,6 +498,23 @@ To retrieve just the two names, omit ``--expand``::
 For details, run ``apigee apps get --developer dev@example.org -n orders``
 and repeat for ``shipping``.
 
+**Large key value maps**
+
+On Edge Public Cloud, the
+`Get KVM endpoint <https://apidocs.apigee.com/docs/key-value-maps/1/routes/organizations%2F%7Borg_name%7D%2Fenvironments%2F%7Benv_name%7D%2Fkeyvaluemaps%2F%7Bmap_name%7D/get>`_
+returns at most 1,000 entries per map. This limit applies to entries within
+one map. Edge documents no equivalent limit for listing map names.
+
+For example, if ``settings`` contains 1,500 entries, this command can omit
+500 of them::
+
+   apigee keyvaluemaps get -e test -n settings
+
+For a backup, use ``apigee backups take-snapshot`` with ``--apis keyvaluemaps``.
+Both backup modes page through the keys when a map reaches 1,000 entries
+and fetch any missing entries before saving the map. This requires permission
+to list keys and read individual entries.
+
 **Prefix filtering with expanded results**
 
 On ``apiproducts list``, ``apps list`` and ``developers list``, the prefix
