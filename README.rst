@@ -322,11 +322,11 @@ key:
 
    apigee plugins add https://github.com/mdelotavo/apigee-cli-plugins.git --key example
 
-Remove a configured plugin source by key or URL:
-
-::
+Remove a configured plugin source by key::
 
    apigee plugins remove apigee-cli-plugins
+
+Or remove it by URL::
 
    apigee plugins remove https://github.com/mdelotavo/apigee-cli-plugins.git
 
