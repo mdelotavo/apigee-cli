@@ -1,6 +1,7 @@
 import io
 import json
 import shlex
+import sys
 import unittest
 import zipfile
 from pathlib import Path
@@ -355,6 +356,11 @@ class CommandTests(unittest.TestCase):
             args = ["take-snapshot", "--apis", "apis", "-e", "test", "--target-directory", "out"] + self.credentials
             for flags, runner in [([], synchronous), (["--async"], asynchronous)]:
                 result = self.runner.invoke(main.backups, args + flags)
+                if flags and sys.version_info < (3, 10):
+                    self.assertEqual(result.exit_code, 2)
+                    self.assertIn("--async requires Python 3.10", result.output)
+                    asynchronous.assert_not_called()
+                    continue
                 self.assertEqual(result.exit_code, 0, result.exception)
                 runner.return_value.run.assert_called_once()
                 self.assertEqual(runner.call_args[0][0].api_choices, {"apis"})

@@ -1,6 +1,7 @@
 import asyncio
 import io
 import json
+import sys
 import zipfile
 import unittest
 from tempfile import TemporaryDirectory
@@ -15,6 +16,10 @@ from apigee.backups.pagination import PaginationError, all_names, complete_kvm
 from apigee.backups.registry import RESOURCE_REGISTRY
 from apigee.backups.runner import BackupRunner
 from apigee.types import APIGEE_API_CHOICES, empty_snapshot
+
+
+BACKUP_MODES = ("sync", "async") if sys.version_info >= (3, 10) else ("sync",)
+requires_async = unittest.skipUnless("async" in BACKUP_MODES, "Async backups require Python 3.10+")
 
 
 class BackupTests(unittest.TestCase):
@@ -38,6 +43,7 @@ class BackupTests(unittest.TestCase):
                 self.assertIn(json.loads(files[0].read_text()), (data, ["item"]))
 
     @patch("apigee.backups.resources.apis.Apis")
+    @requires_async
     def test_snapshot_continues_after_failed_proxy(self, client):
         client.return_value.list_api_proxies.return_value = ["broken"]
         client.return_value.get_api_proxy.side_effect = ValueError("invalid")
@@ -45,6 +51,7 @@ class BackupTests(unittest.TestCase):
         self.assertEqual(self.config.snapshot_data.apis, {"broken": {}})
 
     @patch("apigee.backups.runner.console.echo")
+    @requires_async
     def test_empty_and_unknown_selections(self, echo):
         self.config.api_choices.clear()
         asyncio.run(BackupRunner(self.config).run())
@@ -55,6 +62,7 @@ class BackupTests(unittest.TestCase):
 
     @patch("apigee.backups.base.console.echo")
     @patch("apigee.request.get")
+    @requires_async
     def test_all_resources_handle_empty_inventory(self, get, echo):
         get.return_value.json.return_value = []
         self.config.api_choices = set(RESOURCE_REGISTRY)
@@ -89,7 +97,7 @@ class BackupTests(unittest.TestCase):
             return result
 
         get.side_effect = response
-        for mode in ["sync", "async"]:
+        for mode in BACKUP_MODES:
             with self.subTest(mode=mode):
                 cfg = BackupConfig(APIGEE_API_CHOICES, generate_authentication(), ["test"], mode, None, self.config.working_directory)
                 if mode == "sync":
@@ -107,7 +115,7 @@ class BackupTests(unittest.TestCase):
     @patch("apigee.request.get")
     def test_missing_cache_is_logged_and_remaining_downloads_continue(self, get):
         self.config.api_choices = {"caches"}
-        for mode in ("sync", "async"):
+        for mode in BACKUP_MODES:
             self.config.working_org_directory = self.config.working_org_directory / mode
             missing = HTTPError(response=Mock(status_code=404))
             inventory = Mock()
@@ -161,7 +169,7 @@ class BackupTests(unittest.TestCase):
             return result
 
         get.side_effect = response
-        for mode in ("sync", "async"):
+        for mode in BACKUP_MODES:
             with self.subTest(mode=mode):
                 cfg = BackupConfig({"developers", "apps", "apiproducts", "keyvaluemaps"}, generate_authentication(), ["test"], mode, "z",
                                    self.config.working_directory)
@@ -201,6 +209,7 @@ class BackupTests(unittest.TestCase):
         client.get_key.assert_not_called()
 
     @patch("apigee.request.get")
+    @requires_async
     def test_async_user_role_files_match_sync_bytes(self, get):
         def response(url, *args, **kwargs):
             data = {

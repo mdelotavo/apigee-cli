@@ -99,6 +99,14 @@ Changelog
 - **Documentation.** Added an Issues section with examples and workarounds
   for unused options, expanded list filtering and Edge response limits.
 
+**28 December 2026**
+
+- **Python support.** Python 3.9 through 3.15 are supported. On Python 3.9,
+  backups run synchronously and ``--async`` reports the Python 3.10 requirement.
+- **Dependencies and CI.** GitHub Actions tests frozen and latest compatible
+  dependencies on each supported Python version, including GnuPG encryption
+  and decryption, JWT handling and synchronous backups.
+
 -----------
 Deprecation
 -----------
@@ -125,6 +133,10 @@ This CLI is best suited for:
 ------------
 Installation
 ------------
+
+Use Python 3.10 or newer for all features. Python 3.9 is supported for
+legacy installations. Omit ``--async`` on Python 3.9 when running
+``apigee backups take-snapshot``.
 
 The easiest way to install apigee-cli is to use `pip`_ in a ``virtualenv``::
 

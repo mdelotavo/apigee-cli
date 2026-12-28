@@ -135,6 +135,14 @@ class AuthenticationTests(unittest.TestCase):
         self.addCleanup(paths.stop)
         self.user = generate_authentication("user", "password")
 
+    def test_jwt_cache_with_real_tokens(self):
+        for claim, validate in [("email", auth.validate_access_token), ("user_name", auth.validate_refresh_token)]:
+            for expiry, valid in [(9999999999, True), (1, False)]:
+                with self.subTest(claim=claim, expiry=expiry):
+                    token = auth.jwt.encode({claim: "user", "exp": expiry}, "x" * 32, algorithm="HS256")
+                    self.token.write_text(token)
+                    self.assertEqual(validate(self.user), token if valid else "")
+
     @patch("apigee.auth.jwt.decode")
     @patch("apigee.auth.retrieve_access_token", return_value="fresh")
     def test_cached_expired_and_mismatched_tokens(self, retrieve, decode):

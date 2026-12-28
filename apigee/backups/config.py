@@ -1,4 +1,5 @@
 import asyncio
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional, Set
@@ -8,6 +9,7 @@ from tqdm import tqdm
 from apigee.types import Authentication, Snapshot
 from apigee.utils import resolve_dir
 
+ASYNC_SUPPORTED = sys.version_info >= (3, 10)
 _GLOBAL_SEMAPHORE: Optional[asyncio.Semaphore] = None
 
 
@@ -43,6 +45,7 @@ class BackupConfig:
         self.working_directory = resolve_dir(self.working_directory)
         self.working_org_directory = Path(self.working_directory) / self.org_name
 
-        self.semaphore = asyncio.Semaphore(self.max_concurrency)
-
-        set_global_semaphore(self.semaphore)
+        # On Python 3.9 even constructing a semaphore needs a current event loop.
+        if ASYNC_SUPPORTED:
+            self.semaphore = asyncio.Semaphore(self.max_concurrency)
+            set_global_semaphore(self.semaphore)

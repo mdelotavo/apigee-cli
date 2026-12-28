@@ -2,6 +2,7 @@ import click
 
 from apigee.auth import common_auth_options, generate_authentication
 from apigee.backups import BackupConfig, BackupRunner, Backups
+from apigee.backups.config import ASYNC_SUPPORTED
 from apigee.exceptions import InvalidApisError
 from apigee.prefix import common_prefix_options
 from apigee.silent import common_silent_options
@@ -34,6 +35,9 @@ def validate_resources(apis):
 
 
 def _take_snapshot(**kwargs):
+    if kwargs.get("async_mode") and not ASYNC_SUPPORTED:
+        raise click.UsageError("--async requires Python 3.10 or newer. Omit --async to run synchronously.")
+
     api_choices = validate_resources(kwargs["apis"])
 
     config = BackupConfig(
@@ -95,7 +99,7 @@ def _take_snapshot(**kwargs):
   "async_mode",
   is_flag=True,
   default=False,
-  help="Run backup using BackupRunner (async mode)",
+  help="Run backups concurrently (requires Python 3.10 or newer).",
 )
 def take_snapshot(**kwargs):
     _take_snapshot(**kwargs)
