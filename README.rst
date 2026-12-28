@@ -12,7 +12,7 @@ Maintenance Status
 
 It remains usable, but no new features or fixes are planned.
 
-If you encounter any broken versions, please report them via the `Forked`_ repository, thanks.
+If you encounter any broken versions, please report them via the `maintenance fork`_, thanks.
 
 
 ------------------------------
@@ -532,9 +532,9 @@ Getting Help
 More Links
 ----------
 
-* `GitHub`_
-* `Forked`_
 * `Python Package Index (PyPI)`_
+* `Maintenance fork`_
+* `Upstream (Legacy)`_
 
 For further questions, feel free to contact us at hello@darumatic.com.
 
@@ -576,7 +576,7 @@ This tool is not affiliated with Apigee or Google and is highly experimental.
 .. _pip: http://www.pip-installer.org/en/latest/
 .. _`Universal Command Line Interface for Amazon Web Services`: https://github.com/aws/aws-cli
 .. _`The Apigee Management API command-line interface documentation`: https://darumatic.github.io/apigee-cli/index.html
-.. _`GitHub`: https://github.com/darumatic/apigee-cli
+.. _`Upstream (Legacy)`: https://github.com/darumatic/apigee-cli
 .. _`Python Package Index (PyPI)`: https://pypi.org/project/apigeecli/
 .. _`Access the Edge API with SAML`: https://docs.apigee.com/api-platform/system-administration/using-saml
 .. _`Commands cheatsheet`: https://github.com/mdelotavo/apigee-cli-docs
@@ -584,5 +584,5 @@ This tool is not affiliated with Apigee or Google and is highly experimental.
 .. _`Tabulating deployments`: https://github.com/mdelotavo/apigee-cli-docs
 .. _`Tabulating resource permissions`: https://github.com/mdelotavo/apigee-cli-docs
 .. _`Troubleshooting`: https://github.com/mdelotavo/apigee-cli-docs
-.. _`Forked`: https://github.com/mdelotavo/apigee-cli
+.. _`Maintenance fork`: https://github.com/mdelotavo/apigee-cli
 .. _`Apigee CI/CD Docker releases`: https://hub.docker.com/r/darumatic/apigee-cicd

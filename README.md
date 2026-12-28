@@ -8,7 +8,7 @@
 
 It remains usable, but no new features or fixes are planned.
 
-If you encounter any broken versions, please report them via the [Forked](https://github.com/mdelotavo/apigee-cli) repository, thanks.
+If you encounter any broken versions, please report them via the [maintenance fork](https://github.com/mdelotavo/apigee-cli), thanks.
 
 ## Authentication Support Notice
 
@@ -455,9 +455,9 @@ To send `demo_test` exactly, use `--consumer-key demo_test` alone.
 
 ## More Links
 
-- [GitHub](https://github.com/darumatic/apigee-cli)
-- [Forked](https://github.com/mdelotavo/apigee-cli)
 - [Python Package Index (PyPI)](https://pypi.org/project/apigeecli/)
+- [Maintenance fork](https://github.com/mdelotavo/apigee-cli)
+- [Upstream (Legacy)](https://github.com/darumatic/apigee-cli)
 
 For further questions, feel free to contact us at <hello@darumatic.com>.
 
