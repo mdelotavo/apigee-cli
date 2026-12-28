@@ -158,7 +158,7 @@ class CommandTests(unittest.TestCase):
     @patch("apigee.apis.deploy.httpCall")
     @patch("apigee.request.request")
     def test_readme_management_examples(self, send, http):
-        readme = (Path(__file__).parents[1] / "README.rst").read_text(encoding="utf-8")
+        readme = (Path(__file__).parents[1] / "README.md").read_text(encoding="utf-8")
         section = readme.split("Management examples", 1)[1].split("Troubleshooting", 1)[0]
         examples = [shlex.split(line) for line in section.splitlines() if line.startswith("    apigee ")]
         self.assertGreaterEqual(len(examples), 15)
