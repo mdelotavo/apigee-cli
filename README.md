@@ -1,6 +1,6 @@
 # apigee-cli
 
-[![Python version](https://img.shields.io/pypi/pyversions/apigeecli)](https://pypi.org/project/apigeecli/) [![Downloads](https://pepy.tech/badge/apigeecli)](https://pepy.tech/project/apigeecli) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![PyPI](https://img.shields.io/pypi/v/apigeecli)](https://pypi.org/project/apigeecli/) [![Tests](https://github.com/mdelotavo/apigee-cli/actions/workflows/tests.yml/badge.svg)](https://github.com/mdelotavo/apigee-cli/actions/workflows/tests.yml) [![Downloads](https://pepy.tech/badge/apigeecli)](https://pepy.tech/project/apigeecli) [![License](https://img.shields.io/pypi/l/apigeecli)](https://opensource.org/licenses/Apache-2.0)
 
 ## Maintenance Status
 

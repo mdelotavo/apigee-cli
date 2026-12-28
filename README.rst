@@ -2,7 +2,7 @@
 apigee-cli
 ==========
 
-|Python version| |Downloads| |License|
+|PyPI| |Tests| |Downloads| |License|
 
 
 ------------------
@@ -570,17 +570,14 @@ This tool is not affiliated with Apigee or Google and is highly experimental.
 .. |PyPI| image:: https://img.shields.io/pypi/v/apigeecli
    :target: https://pypi.org/project/apigeecli/
 
-.. |License| image:: https://img.shields.io/badge/License-Apache%202.0-blue.svg
-   :target: https://opensource.org/licenses/Apache-2.0
-
-.. |Python version| image:: https://img.shields.io/pypi/pyversions/apigeecli
-   :target: https://pypi.org/project/apigeecli/
-
-.. |PyPI Version| image:: https://badge.fury.io/py/apigeecli.svg
-   :target: https://badge.fury.io/py/apigeecli
+.. |Tests| image:: https://github.com/mdelotavo/apigee-cli/actions/workflows/tests.yml/badge.svg
+   :target: https://github.com/mdelotavo/apigee-cli/actions/workflows/tests.yml
 
 .. |Downloads| image:: https://pepy.tech/badge/apigeecli
    :target: https://pepy.tech/project/apigeecli
+
+.. |License| image:: https://img.shields.io/pypi/l/apigeecli
+   :target: https://opensource.org/licenses/Apache-2.0
 
 .. _`Apigee Product Documentation`: https://apidocs.apigee.com/management/apis
 .. _`Permissions reference`: https://docs.apigee.com/api-platform/system-administration/permissions
