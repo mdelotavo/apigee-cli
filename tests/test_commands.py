@@ -1,9 +1,11 @@
 import io
 import json
+import os
 import shlex
 import sys
 import unittest
 import zipfile
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
@@ -14,6 +16,17 @@ from requests import HTTPError
 
 from apigee import __main__ as main
 from apigee import APIGEE_ADMIN_API_URL
+
+
+@contextmanager
+def temporary_working_directory():
+    original = Path.cwd()
+    with TemporaryDirectory() as directory:
+        os.chdir(directory)
+        try:
+            yield
+        finally:
+            os.chdir(original)
 
 
 class CommandTests(unittest.TestCase):
@@ -59,7 +72,7 @@ class CommandTests(unittest.TestCase):
     def test_proxy_import_builds_zip_and_excludes_backup_files(self, call):
         call.return_value.status = 201
         call.return_value.read.return_value = b'{"revision":"2"}'
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             Path("bundle/apiproxy").mkdir(parents=True)
             Path("bundle/apiproxy/api.xml").write_text("proxy")
             Path("bundle/apiproxy/api.xml~").touch()
@@ -163,7 +176,7 @@ class CommandTests(unittest.TestCase):
         section = readme.split("Management examples", 1)[1].split("Troubleshooting", 1)[0]
         examples = [shlex.split(line) for line in section.splitlines() if line.startswith("    apigee ")]
         self.assertGreaterEqual(len(examples), 15)
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             Path("orders/apiproxy").mkdir(parents=True)
             Path("orders/apiproxy/orders.xml").write_text("<APIProxy/>")
             with zipfile.ZipFile("audit.zip", "w") as archive:
@@ -196,7 +209,7 @@ class CommandTests(unittest.TestCase):
         get.return_value.content = bundle.getvalue()
         get.return_value.text = '{"name":"demo"}'
         args = ["pull", "-n", "demo", "-e", "test", "-r", "1"] + self.credentials
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             result = self.runner.invoke(main.apis, args)
             self.assertEqual(result.exit_code, 0, result.exception)
             for path in ["keyvaluemaps/test/map.json", "targetservers/test/host.json", "caches/test/cache.json"]:
@@ -250,7 +263,7 @@ class CommandTests(unittest.TestCase):
     def test_push_creates_only_for_missing_resources(self, send):
         cases = [(main.apiproducts, []), (main.caches, ["-e", "test"]), (main.targetservers, ["-e", "test"]), (main.maskconfigs, ["-n", "orders"]),
                  (main.keyvaluemaps, ["-e", "test"])]
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             Path("input.json").write_text('{"name":"demo","entry":[]}')
             for group, extra in cases:
                 args = ["push", "-f", "input.json"] + extra + self.credentials
@@ -270,7 +283,7 @@ class CommandTests(unittest.TestCase):
     @patch("apigee.keyvaluemaps.keyvaluemaps.decrypt_with_gpg", return_value="plain")
     @patch("apigee.keyvaluemaps.keyvaluemaps.encrypt_with_gpg", return_value="encoded")
     def test_kvm_file_commands_are_idempotent(self, encrypt, decrypt):
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             path = Path("data.json")
             data = {"entry": [{"value": "plain"}, {"value": ""}]}
             path.write_text(json.dumps(data))
@@ -283,7 +296,7 @@ class CommandTests(unittest.TestCase):
 
     @patch("apigee.request.request")
     def test_app_restore_replaces_initial_key_and_adds_products(self, send):
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             data = {
               "name": "demo",
               "developerId": "owner",
@@ -307,7 +320,7 @@ class CommandTests(unittest.TestCase):
     @patch("apigee.request.get")
     def test_exports_write_bundle_bytes(self, get):
         get.return_value.content = b"bundle"
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             for group in [main.apis, main.sharedflows]:
                 args = ["export", "-n", group.name, "-r", "1"] + self.credentials
                 result = self.runner.invoke(group, args)
@@ -328,7 +341,7 @@ class CommandTests(unittest.TestCase):
     @patch("apigee.apis.deploy.auth.set_authentication_headers", return_value={"Authorization": "dummy"})
     @patch("apigee.apis.deploy.http.client.HTTPSConnection")
     def test_seamless_deploy_checks_returned_revision(self, connection, headers):
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             Path("orders/apiproxy").mkdir(parents=True)
             args = ["deploy", "-n", "orders", "-e", "test", "-d", "orders", "--seamless-deploy"] + self.credentials
             for rev, expected in [(2, 0), (1, 1)]:
@@ -352,7 +365,7 @@ class CommandTests(unittest.TestCase):
             return None
 
         asynchronous.return_value.run.side_effect = run
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             args = ["take-snapshot", "--apis", "apis", "-e", "test", "--target-directory", "out"] + self.credentials
             for flags, runner in [([], synchronous), (["--async"], asynchronous)]:
                 result = self.runner.invoke(main.backups, args + flags)
@@ -367,7 +380,7 @@ class CommandTests(unittest.TestCase):
 
     @patch("apigee.request.post")
     def test_permission_template_replaces_resource_paths(self, post):
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             Path("role.json").write_text('{"resourcePermission":[{"path":"/apps/APP"}]}')
             args = ["template", "-n", "reader", "-f", "role.json", "--placeholder-key", "APP", "--placeholder-value", "demo"]
             result = self.runner.invoke(main.permissions, args + self.credentials)
@@ -376,7 +389,7 @@ class CommandTests(unittest.TestCase):
 
     @patch("apigee.request.post")
     def test_shared_flow_import_sends_zip(self, post):
-        with self.runner.isolated_filesystem():
+        with temporary_working_directory():
             Path("flow.zip").touch()
             args = ["import", "-n", "audit", "-f", "flow.zip"] + self.credentials
             result = self.runner.invoke(main.sharedflows, args)

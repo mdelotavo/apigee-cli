@@ -30,20 +30,8 @@ classifiers = [
   "Programming Language :: Python :: 3.15"
 ]
 
-dependencies = [
-  "click>=8.1.3",
-  "click-aliases>=1.0.1",
-  "click-option-group>=0.5.5",
-  "colorama>=0.4.6",
-  "GitPython>=3.1.50",
-  "packaging>=26.2",
-  "PyJWT>=2.13.0",
-  "pyotp>=2.8.0",
-  "python-gnupg>=0.4.4",
-  "requests>=2.32.4",
-  "tabulate>=0.9.0",
-  "tqdm>=4.66.3"
-]
+# Publish exact runtime versions in Requires-Dist, including transitive dependencies.
+dynamic = ["dependencies"]
 
 [project.optional-dependencies]
 test = ["pytest>=8.3", "coverage>=7.6"]
@@ -60,6 +48,9 @@ apigee = "apigee.__main__:main"
 
 [tool.setuptools]
 include-package-data = true
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements-runtime.txt"]}
 
 [tool.setuptools.packages.find]
 include = ["apigee*"]

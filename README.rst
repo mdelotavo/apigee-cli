@@ -107,6 +107,12 @@ Changelog
   dependencies on each supported Python version, including GnuPG encryption
   and decryption, JWT handling and synchronous backups.
 
+**29 December 2026**
+
+- **Packaging.** PyPI installs now use exact versions of runtime dependencies,
+  including indirect dependencies, selected for your Python version. Use a
+  dedicated virtual environment to avoid conflicts with other tools.
+
 -----------
 Deprecation
 -----------
