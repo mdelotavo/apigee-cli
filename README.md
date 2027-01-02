@@ -224,8 +224,8 @@ install, update, and inspect these sources.
 
 ### Configure plugin sources
 
-> **Use plugins for personal or internal team workflows.** We recommend
-> using only plugins that you or your team develop.
+> **Use plugins for personal or internal team workflows.** It is recommended
+> that you use only plugins that you or your team develop.
 >
 > **Only install or update plugins from sources you trust.** The CLI imports
 > installed plugins at startup, even when you run `apigee --help`. Plugin code
