@@ -1,0 +1,7 @@
+# Optional security minimums for Python 3.10+. Use from the source tree:
+# python -m pip install -c requirements-secure.txt .
+# Other dependencies keep the minimums declared in requirements-runtime.in.
+GitPython>=3.2.1
+PyJWT>=2.15.1
+requests>=2.33.0
+urllib3>=2.8.0

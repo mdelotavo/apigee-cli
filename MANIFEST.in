@@ -1,1 +1,1 @@
-include CHANGELOG.md requirements-runtime.txt
+include CHANGELOG.md requirements-runtime.txt requirements-secure.txt

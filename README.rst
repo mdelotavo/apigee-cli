@@ -75,6 +75,20 @@ Release ``0.60.0`` pins runtime dependencies. The current source tree
 specifies minimum versions for direct dependencies. To let pip choose
 compatible versions, run ``python -m pip install .`` from the repository root.
 
+Install with higher minimum versions for security fixes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+On Python 3.10 or newer, use ``requirements-secure.txt`` to require
+patched versions of GitPython, PyJWT, Requests and urllib3 while allowing
+newer compatible releases. Run from the repository root in a dedicated
+virtual environment::
+
+    python -m pip install -c requirements-secure.txt .
+    python -m pip check
+
+These optional constraints address known issues at the time of review.
+They do not guarantee that every installed dependency is vulnerability-free.
+
 Install with frozen dependencies
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

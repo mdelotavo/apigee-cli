@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "apigeecli"
-version = "0.60.0"
+version = "0.61.0"
 description = "User-friendly wrapper for the Apigee Edge admin APIs."
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.9"
