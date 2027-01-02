@@ -1,4 +1,4 @@
-# Direct dependency ranges for testing upgrades in CI.
+# Direct runtime dependencies published in the package metadata.
 click>=8.1.3
 click-aliases>=1.0.1
 click-option-group>=0.5.5

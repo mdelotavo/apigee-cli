@@ -1,4 +1,5 @@
 # Runtime and test dependencies are declared in pyproject.toml.
+-c requirements-runtime.txt
 -c constraints.txt
 -e .[test]
 

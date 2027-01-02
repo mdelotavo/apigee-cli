@@ -1,4 +1,4 @@
-# Test-only constraints. Runtime pins are already included in the package metadata.
+# Test-only constraints. Use alongside requirements-runtime.txt for frozen CI runs.
 coverage==7.10.7 ; python_full_version < '3.10'
 coverage==7.16.2 ; python_full_version == '3.10.*'
 coverage==7.18.1 ; python_full_version >= '3.11'

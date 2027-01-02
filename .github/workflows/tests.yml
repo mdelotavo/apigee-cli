@@ -20,12 +20,9 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: sudo apt-get update && sudo apt-get install -y gnupg
       - if: matrix.dependencies == 'frozen'
-        run: python -m pip install -c constraints.txt ".[test]"
+        run: python -m pip install -c requirements-runtime.txt -c constraints.txt ".[test]"
       - if: matrix.dependencies == 'latest'
-        # Only this isolated job tests the original ranges instead of the published pins.
-        run: |
-          cp requirements-runtime.in requirements-runtime.txt
-          python -m pip install --upgrade --upgrade-strategy eager ".[test]"
+        run: python -m pip install --upgrade --upgrade-strategy eager ".[test]"
       - run: python -m pip check
       - run: python -m pytest
 

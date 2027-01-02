@@ -30,7 +30,7 @@ classifiers = [
   "Programming Language :: Python :: 3.15"
 ]
 
-# Publish exact runtime versions in Requires-Dist, including transitive dependencies.
+# Publish minimum versions for direct dependencies only.
 dynamic = ["dependencies"]
 
 [project.optional-dependencies]
@@ -50,7 +50,7 @@ apigee = "apigee.__main__:main"
 include-package-data = true
 
 [tool.setuptools.dynamic]
-dependencies = {file = ["requirements-runtime.txt"]}
+dependencies = {file = ["requirements-runtime.in"]}
 
 [tool.setuptools.packages.find]
 include = ["apigee*"]

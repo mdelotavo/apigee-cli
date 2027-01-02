@@ -1,4 +1,4 @@
-# Published runtime pins. Refresh with:
+# Optional frozen runtime constraints for repeatable installs. Refresh with:
 # uv pip compile requirements-runtime.in --universal --python-version 3.9 --upgrade --no-annotate -o requirements-runtime.txt
 certifi==2026.11.20
 charset-normalizer==3.5.3
