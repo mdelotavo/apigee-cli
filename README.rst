@@ -226,7 +226,10 @@ If you encounter SSL errors such as:
 
     requests.adapters.SSLError
 
-As a workaround, you can disable SSL verification by setting the following environment variable.
+Certificate verification is enabled by default. Check the server certificate
+and trusted CA configuration first. For temporary troubleshooting only,
+the following setting disables verification and exposes credentials to
+interception. Unset it before using real credentials.
 
 ::
 

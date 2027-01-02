@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import sys
 import unittest
 from dataclasses import is_dataclass
 from pathlib import Path
@@ -33,6 +36,31 @@ class RequestTests(unittest.TestCase):
 
         client.get_cert("test", "demo")
         self.assertEqual(send.call_args.kwargs["headers"]["Accept"], "application/json")
+
+    def test_tls_verification_defaults_and_overrides(self):
+        # Both clients capture configuration at import time.
+        probe = """
+import json
+from unittest.mock import patch
+from apigee import auth, request
+
+with auth._session() as session, patch.object(request.requests, "request") as send:
+    with patch.object(auth, "set_authentication_headers", return_value={}):
+        request.get("https://example.invalid", None)
+    print(json.dumps([session.verify, send.call_args.kwargs["verify"]]))
+"""
+        key = "APIGEE_CLI_ENABLE_SSL_VERIFY"
+        for value, expected in [(None, True), ("", True), ("typo", True), ("true", True),
+                                ("1", True), ("FALSE", False), ("false", False), ("0", False)]:
+            with self.subTest(value=value):
+                env = os.environ.copy()
+                env.pop(key, None)
+                if value is not None:
+                    env[key] = value
+                output = subprocess.check_output(
+                    [sys.executable, "-c", probe], env=env, cwd=Path(__file__).resolve().parents[1]
+                )
+                self.assertEqual(json.loads(output), [expected, expected])
 
     def test_session_uses_configured_tls_setting(self):
         with auth._session() as session:

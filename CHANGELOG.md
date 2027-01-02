@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Security.** Authentication and management API requests now verify TLS
+  certificates by default. Only `false` (case-insensitive) or `0` in
+  `APIGEE_CLI_ENABLE_SSL_VERIFY` disables verification. Empty and unrecognized
+  values keep verification enabled.
+
 - **Packaging.** The package now specifies minimum versions for direct
   dependencies. For repeatable installs, use the frozen versions in
   `requirements-runtime.txt` from the same revision as the CLI.

@@ -13,5 +13,11 @@ def join_path(*components):
     return str(Path(components[0]).joinpath(*components[1:]))
 
 
-def is_truthy(value):
-    return str(value) in {"True", "true", "1"}
+def is_truthy(value, *, default=False):
+    """Use the caller's default for missing or unrecognized values."""
+    text = str(value)
+    if text in {"True", "true", "1"}:
+        return True
+    if text in {"False", "false", "0"}:
+        return False
+    return default

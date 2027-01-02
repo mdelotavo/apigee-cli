@@ -68,7 +68,9 @@ APIGEE_CLI_PREFIX = getenv("APIGEE_CLI_PREFIX")
 APIGEE_CLI_SYMMETRIC_KEY = getenv("APIGEE_CLI_SYMMETRIC_KEY")
 
 # ---- Network / runtime settings ----
-APIGEE_CLI_ENABLE_SSL_VERIFY = utils_init.is_truthy((getenv("APIGEE_CLI_ENABLE_SSL_VERIFY") or "").lower())
+APIGEE_CLI_ENABLE_SSL_VERIFY = utils_init.is_truthy(
+    getenv("APIGEE_CLI_ENABLE_SSL_VERIFY", "").strip().lower(), default=True
+)
 
 # ---- Misc ----
 APIGEE_QUERY_PARAMETERS = getenv("APIGEE_QUERY_PARAMETERS")
