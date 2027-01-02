@@ -88,8 +88,16 @@ The Apigee Edge command-line interface is an **unofficial Python CLI** built to 
 - **Documentation.** Added an Issues section with examples and workarounds
   for unused options, expanded list filtering and Edge response limits.
 
+**24 December 2026**
+
+- **Documentation.** Linked the full command reference from the README.
+  It identifies commands that change or delete data.
+
 **28 December 2026**
 
+- **Packaging and documentation.** PyPI now uses the Markdown README.
+  Project links distinguish the maintenance fork from the legacy upstream
+  repository.
 - **Python support.** Python 3.9 through 3.15 are supported. On Python 3.9,
   backups run synchronously and `--async` reports the Python 3.10 requirement.
 - **Dependencies and CI.** GitHub Actions tests frozen and latest compatible
@@ -101,6 +109,11 @@ The Apigee Edge command-line interface is an **unofficial Python CLI** built to 
 - **Packaging.** PyPI installs now use exact versions of runtime dependencies,
   including indirect dependencies, selected for your Python version. Use a
   dedicated virtual environment to avoid conflicts with other tools.
+
+**31 December 2026 (unreleased)**
+
+- **Repository.** Added a repository-wide Git rule for LF line endings
+  and normalized existing tracked text files. CLI behavior is unchanged.
 
 ## Deprecation
 
