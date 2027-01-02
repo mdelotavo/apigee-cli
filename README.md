@@ -224,6 +224,16 @@ install, update, and inspect these sources.
 
 ### Configure plugin sources
 
+> **Use plugins for personal or internal team workflows.** We recommend
+> using only plugins that you or your team develop.
+>
+> **Only install or update plugins from sources you trust.** The CLI imports
+> installed plugins at startup, even when you run `apigee --help`. Plugin code
+> can access files, Apigee credentials and cached tokens available to your
+> account. Review the source code, recent changes and declared dependencies
+> before installing or updating plugins. `apigee plugins update` can install
+> dependencies automatically.
+
 Add a plugin source:
 
     apigee plugins add https://github.com/mdelotavo/apigee-cli-plugins.git
